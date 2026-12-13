@@ -696,20 +696,31 @@ a:hover{filter:brightness(0.92)}
 })();
 </script>
 <script>
-// BGM: 유튜브 IFrame API로 재생. 소리 있는 자동재생은 브라우저가 막는 경우가 많아,
-// 막히면 페이지 아무 곳이나 처음 터치/클릭/키 입력할 때 재생을 시작한다.
+// BGM: 유튜브 IFrame API. 페이지를 열면 바로 재생한다.
+// 브라우저가 소리 있는 자동재생을 막으면 음소거 상태로 먼저 재생하고,
+// 페이지 아무 곳이나 처음 터치/클릭/키 입력할 때 소리를 켠다.
 (function () {
   var VIDEO = 'gFLJX-T7LPk';
   var LIST = 'PLLslMGUpjMf2z6xfEUiw3nnbdfAJf2d09';
+  var VOLUME = 60;
   var hint = document.getElementById('bgmHint');
-  var player = null, started = false;
-  var GESTURES = ['pointerdown', 'touchstart', 'keydown'];
+  var player = null, audible = false;
+  var GESTURES = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'];
 
   function setHint(t) { if (hint) hint.textContent = t; }
+  function isPlaying() { try { return player.getPlayerState() === YT.PlayerState.PLAYING; } catch (e) { return false; } }
+  function isMuted() { try { return player.isMuted(); } catch (e) { return true; } }
+  function bind() { GESTURES.forEach(function (ev) { document.addEventListener(ev, onGesture, true); }); }
   function unbind() { GESTURES.forEach(function (ev) { document.removeEventListener(ev, onGesture, true); }); }
+  function markAudible() { audible = true; setHint(''); unbind(); }
+  function check() {
+    if (isPlaying() && !isMuted()) markAudible();
+    else if (isPlaying()) setHint('🔇 화면을 누르면 소리가 켜져요');
+  }
   function onGesture() {
-    if (started || !player || !player.playVideo) return;
-    try { player.unMute(); player.playVideo(); } catch (e) {}
+    if (audible || !player || !player.unMute) return;
+    try { player.unMute(); player.setVolume(VOLUME); player.playVideo(); } catch (e) {}
+    setTimeout(check, 400);
   }
 
   window.onYouTubeIframeAPIReady = function () {
@@ -719,18 +730,24 @@ a:hover{filter:brightness(0.92)}
       playerVars: { list: LIST, listType: 'playlist', autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
       events: {
         onReady: function (e) {
-          try { e.target.setVolume(60); e.target.playVideo(); } catch (err) {}
+          // 1) 소리 켠 채로 재생 시도
+          try { e.target.unMute(); e.target.setVolume(VOLUME); e.target.playVideo(); } catch (err) {}
+          // 2) 막혔으면 음소거로 바로 재생 → 첫 터치 때 소리 켜기
           setTimeout(function () {
-            if (!started) setHint('화면을 한 번 누르면 재생돼요');
-          }, 1500);
+            if (audible) return;
+            if (!isPlaying() || isMuted()) {
+              try { e.target.mute(); e.target.playVideo(); } catch (err) {}
+              setTimeout(check, 600);
+            } else { markAudible(); }
+          }, 1200);
         },
         onStateChange: function (e) {
-          if (e.data === YT.PlayerState.PLAYING) { started = true; setHint(''); unbind(); }
+          if (e.data === YT.PlayerState.PLAYING) check();
         }
       }
     });
   };
-  GESTURES.forEach(function (ev) { document.addEventListener(ev, onGesture, true); });
+  bind();
 
   var s = document.createElement('script');
   s.src = 'https://www.youtube.com/iframe_api';
