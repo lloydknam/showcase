@@ -733,7 +733,7 @@ a:hover{filter:brightness(0.92)}
     player = new YT.Player('bgmPlayer', {
       width: 160, height: 90,
       videoId: VIDEO,
-      playerVars: { list: LIST, listType: 'playlist', autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
+      playerVars: { list: LIST, listType: 'playlist', start: 30, autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
       events: {
         onReady: function (e) {
           // 1) 소리 켠 채로 재생 시도
