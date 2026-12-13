@@ -486,13 +486,13 @@ a:hover{filter:brightness(0.92)}
 
 <!-- 배경음악(BGM): 유튜브 플레이리스트 — 페이지 열면 자동재생, 브라우저가 막으면 첫 터치/클릭 때 재생 -->
 <section class="bgm" aria-label="배경음악" style="padding: 0 0 16px; display: flex; justify-content: center">
-<div style="box-sizing: border-box; width: 100%; max-width: 420px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div style="box-sizing: border-box; width: 100%; max-width: 420px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 12px; padding: 8px; display: flex; align-items: center; gap: 10px">
+<div style="flex: none; width: 160px; height: 90px; border-radius: 8px; overflow: hidden; background: #14201B">
+<div id="bgmPlayer" style="width: 160px; height: 90px"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
 <span style="font-size: 13px; font-weight: 700; color: #26362E">🎵 베란다 BGM</span>
 <span id="bgmHint" style="font-size: 12px; color: #5A6B62"></span>
-</div>
-<div style="position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; background: #14201B">
-<div id="bgmPlayer" style="position: absolute; inset: 0; width: 100%; height: 100%"></div>
 </div>
 </div>
 </section>
@@ -725,7 +725,7 @@ a:hover{filter:brightness(0.92)}
 
   window.onYouTubeIframeAPIReady = function () {
     player = new YT.Player('bgmPlayer', {
-      width: '100%', height: '100%',
+      width: 160, height: 90,
       videoId: VIDEO,
       playerVars: { list: LIST, listType: 'playlist', autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
       events: {
