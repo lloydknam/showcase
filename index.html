@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 html{overflow-x:hidden;max-width:100%}
-body{margin:0;background:#F1F4F1;font-family:'Noto Sans KR',system-ui,sans-serif;color:#14201B;overflow-x:hidden;max-width:100%;touch-action:pan-y pinch-zoom}
+body{margin:0;background:#F1F4F1;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR',system-ui,sans-serif;color:#14201B;overflow-x:hidden;max-width:100%;touch-action:pan-y pinch-zoom}
 img,svg{max-width:100%}
 .list > *{min-width:0}
 a{text-decoration:none}
@@ -55,6 +55,17 @@ a:hover{filter:brightness(0.92)}
 .top{padding:16px 4px 14px !important;gap:10px !important}
 .wrap footer{padding:16px 4px 28px !important}
 .top p{font-size:17px !important}
+}
+/* Apple-style: 눌림은 손가락 내려가는 순간 바로, 카드 제목은 크기에 맞춘 자간, 포커스는 항상 보이게 */
+.btns a,.install-btn{transition:transform 120ms ease-out,background-color 200ms ease-out,border-color 200ms ease-out}
+.btns a:active,.install-btn:active{transform:scale(.97)}
+.card{transition:box-shadow 250ms ease-out}
+@media (hover:hover){.card:hover{box-shadow:0 8px 24px rgba(20,32,27,.08)}}
+.card h2{letter-spacing:-0.015em !important}
+a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){
+.btns a,.install-btn,.card{transition:none !important}
+.btns a:active,.install-btn:active{transform:none !important}
 }
 </style>
 </head>
