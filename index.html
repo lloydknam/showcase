@@ -493,6 +493,7 @@ a:hover{filter:brightness(0.92)}
 <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
 <span style="font-size: 13px; font-weight: 700; color: #26362E">🎵 베란다 BGM</span>
 <span id="bgmHint" style="font-size: 12px; color: #5A6B62"></span>
+<button type="button" id="bgmSound" hidden style="align-self: flex-start; min-height: 36px; padding: 0 14px; border-radius: 999px; border: none; background: #1F6B4F; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">🔊 소리 켜기</button>
 </div>
 </div>
 </section>
@@ -705,20 +706,25 @@ a:hover{filter:brightness(0.92)}
   var VOLUME = 60;
   var hint = document.getElementById('bgmHint');
   var player = null, audible = false;
-  var GESTURES = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'];
+  // 브라우저가 '사용자 동작'으로 인정하는 이벤트만 (pointerdown·touchstart는 인정 안 됨 → 소리 켜기 실패 원인)
+  var GESTURES = ['click', 'touchend', 'keydown'];
+  var soundBtn = document.getElementById('bgmSound');
+  var tries = 0;
 
   function setHint(t) { if (hint) hint.textContent = t; }
   function isPlaying() { try { return player.getPlayerState() === YT.PlayerState.PLAYING; } catch (e) { return false; } }
   function isMuted() { try { return player.isMuted(); } catch (e) { return true; } }
   function bind() { GESTURES.forEach(function (ev) { document.addEventListener(ev, onGesture, true); }); }
   function unbind() { GESTURES.forEach(function (ev) { document.removeEventListener(ev, onGesture, true); }); }
-  function markAudible() { audible = true; setHint(''); unbind(); }
+  function showBtn(on) { if (soundBtn) soundBtn.hidden = !on; }
+  function markAudible() { audible = true; setHint(''); showBtn(false); unbind(); }
   function check() {
     if (isPlaying() && !isMuted()) markAudible();
-    else if (isPlaying()) setHint('🔇 화면을 누르면 소리가 켜져요');
+    else if (isPlaying()) { showBtn(true); setHint(tries ? '안 켜지면 영상 속 🔇 아이콘을 눌러주세요' : '브라우저가 소리를 막아 음소거로 재생 중'); }
   }
   function onGesture() {
     if (audible || !player || !player.unMute) return;
+    tries++;
     try { player.unMute(); player.setVolume(VOLUME); player.playVideo(); } catch (e) {}
     setTimeout(check, 400);
   }
