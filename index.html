@@ -500,7 +500,7 @@ a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
 </div>
 <div class="install-help" id="installHelp" role="status" aria-live="polite" hidden></div>
 
-<!-- 배경음악(BGM): 유튜브 플레이리스트 — 페이지 열면 자동재생, 브라우저가 막으면 첫 터치/클릭 때 재생 -->
+<!-- 배경음악(BGM): 유튜브 플레이리스트 — 정지 상태로 시작, 재생 버튼을 눌러야 나온다 -->
 <section class="bgm" aria-label="배경음악" style="padding: 0 0 16px; display: flex; justify-content: center">
 <div style="box-sizing: border-box; width: 100%; max-width: 420px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 12px; padding: 8px; display: flex; align-items: center; gap: 10px">
 <div style="flex: none; width: 160px; height: 90px; border-radius: 8px; overflow: hidden; background: #14201B">
@@ -509,7 +509,7 @@ a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
 <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
 <span style="font-size: 13px; font-weight: 700; color: #26362E">🎵 베란다 BGM</span>
 <span id="bgmHint" style="font-size: 12px; color: #5A6B62"></span>
-<button type="button" id="bgmSound" hidden style="align-self: flex-start; min-height: 36px; padding: 0 14px; border-radius: 999px; border: none; background: #1F6B4F; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">🔊 소리 켜기</button>
+<button type="button" id="bgmSound" hidden style="align-self: flex-start; min-height: 36px; padding: 0 14px; border-radius: 999px; border: none; background: #1F6B4F; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">▶ 음악 재생</button>
 </div>
 </div>
 </section>
@@ -716,63 +716,40 @@ a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
 })();
 </script>
 <script>
-// BGM: 유튜브 IFrame API. 페이지를 열면 바로 재생한다.
-// 브라우저가 소리 있는 자동재생을 막으면 음소거 상태로 먼저 재생하고,
-// 페이지 아무 곳이나 처음 터치/클릭/키 입력할 때 소리를 켠다.
+// BGM: 유튜브 IFrame API. 정지 상태로 시작하고, 재생 버튼이나 영상을 눌러야만 음악이 나온다.
 (function () {
   var VIDEO = 'gFLJX-T7LPk';
   var LIST = 'PLLslMGUpjMf2z6xfEUiw3nnbdfAJf2d09';
   var VOLUME = 60;
   var hint = document.getElementById('bgmHint');
-  var player = null, audible = false;
-  // 브라우저가 '사용자 동작'으로 인정하는 이벤트만 (pointerdown·touchstart는 인정 안 됨 → 소리 켜기 실패 원인)
-  var GESTURES = ['click', 'touchend', 'keydown'];
-  var soundBtn = document.getElementById('bgmSound');
-  var tries = 0;
+  var btn = document.getElementById('bgmSound');
+  var player = null;
 
-  function setHint(t) { if (hint) hint.textContent = t; }
-  function isPlaying() { try { return player.getPlayerState() === YT.PlayerState.PLAYING; } catch (e) { return false; } }
-  function isMuted() { try { return player.isMuted(); } catch (e) { return true; } }
-  function bind() { GESTURES.forEach(function (ev) { document.addEventListener(ev, onGesture, true); }); }
-  function unbind() { GESTURES.forEach(function (ev) { document.removeEventListener(ev, onGesture, true); }); }
-  function showBtn(on) { if (soundBtn) soundBtn.hidden = !on; }
-  function markAudible() { audible = true; setHint(''); showBtn(false); unbind(); }
-  function check() {
-    if (isPlaying() && !isMuted()) markAudible();
-    else if (isPlaying()) { showBtn(true); setHint(tries ? '안 켜지면 영상 속 🔇 아이콘을 눌러주세요' : '브라우저가 소리를 막아 음소거로 재생 중'); }
+  function isPlaying() {
+    try { var st = player.getPlayerState(); return st === YT.PlayerState.PLAYING || st === YT.PlayerState.BUFFERING; } catch (e) { return false; }
   }
-  function onGesture() {
-    if (audible || !player || !player.unMute) return;
-    tries++;
-    try { player.unMute(); player.setVolume(VOLUME); player.playVideo(); } catch (e) {}
-    setTimeout(check, 400);
+  function render() {
+    btn.textContent = isPlaying() ? '⏸ 음악 멈춤' : '▶ 음악 재생';
+    if (isPlaying()) hint.textContent = '';
   }
+  btn.addEventListener('click', function () {
+    if (isPlaying()) { player.pauseVideo(); return; }
+    player.unMute(); player.setVolume(VOLUME); player.playVideo();
+    // 일부 휴대폰은 바깥 버튼으로 재생을 막으므로 영상을 직접 누르도록 안내
+    setTimeout(function () { if (!isPlaying() && player.getPlayerState() !== YT.PlayerState.PAUSED) hint.textContent = '안 나오면 왼쪽 영상을 눌러주세요'; }, 2500);
+  });
 
   window.onYouTubeIframeAPIReady = function () {
     player = new YT.Player('bgmPlayer', {
       width: 160, height: 90,
       videoId: VIDEO,
-      playerVars: { list: LIST, listType: 'playlist', start: 30, autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
+      playerVars: { list: LIST, listType: 'playlist', start: 30, autoplay: 0, playsinline: 1, rel: 0, modestbranding: 1 },
       events: {
-        onReady: function (e) {
-          // 1) 소리 켠 채로 재생 시도
-          try { e.target.unMute(); e.target.setVolume(VOLUME); e.target.playVideo(); } catch (err) {}
-          // 2) 막혔으면 음소거로 바로 재생 → 첫 터치 때 소리 켜기
-          setTimeout(function () {
-            if (audible) return;
-            if (!isPlaying() || isMuted()) {
-              try { e.target.mute(); e.target.playVideo(); } catch (err) {}
-              setTimeout(check, 600);
-            } else { markAudible(); }
-          }, 1200);
-        },
-        onStateChange: function (e) {
-          if (e.data === YT.PlayerState.PLAYING) check();
-        }
+        onReady: function () { btn.hidden = false; render(); },
+        onStateChange: render
       }
     });
   };
-  bind();
 
   var s = document.createElement('script');
   s.src = 'https://www.youtube.com/iframe_api';
