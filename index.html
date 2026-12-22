@@ -665,10 +665,10 @@ a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
 </script>
 <script>
 // 비밀번호 카드: 맞는 비밀번호를 넣으면 암호화해 둔 주소를 풀어 새 탭으로 연다.
-// 주의: 정적 사이트라 진짜 보안은 아님(짧은 숫자 비밀번호는 시간을 들이면 풀 수 있음). 실제 접근 제한은 Vercel 쪽 보호 설정이 맡는다.
+// 주의: 정적 사이트라 진짜 보안은 아님(짧은 숫자 비밀번호는 시간을 들이면 풀 수 있음). 실제 접근 제한은 지도 사이트의 잠금(reelect-map/middleware.js)이 맡는다.
 (function () {
   var LOCKS = {
-    reelect: { s: 'IiFBW4yR0+JZj7S7km4AaQ==', i: 'teKsimZW00lxTySr', c: 'OtN1xAZ/4XlrTWhuu2Bs8X9ZVUjOiegeknLq49k0j6Fhc775f7PNGWas3aTS5mclEtZdvQ==', n: 200000 },
+    reelect: { s: 'X+D0Wr1YaHXFN4m//s3f8A==', i: 'LbV/Z+c7QbokYpmT', c: 'oDOD3ZzS5mxBCgizpv1FKDuHCmsg9nJ5pixTD4Ljr855aOjvNXE0h6yco5/UHpqcy5mDLU0y6rLTj7aWeLff81eZsZjuCiawWQ2MlIOvXup7Zsop4zXK', n: 200000 },
     // 국회의원 지도와 같은 비밀번호를 쓴다: reelect 잠금이 풀리면 이 주소를 연다(reelect 비밀번호를 바꾸면 함께 바뀜).
     analytics: { same: 'reelect', url: 'https://lloydknam.github.io/Analytics/' }
   };
