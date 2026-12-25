@@ -33,7 +33,11 @@ a:hover{filter:brightness(0.92)}
 .card{flex-direction:column !important;flex-wrap:nowrap !important;align-items:stretch !important;gap:14px !important;padding:14px !important}
 .card .thumb{flex:none !important;width:100% !important;min-width:0 !important;height:auto !important;aspect-ratio:560/323}
 .card .body{flex:1 1 auto !important}
-.card .btns{flex:none !important}
+}
+@media (min-width:1000px){
+.list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card h2{font-size:20px !important}
+.card p{font-size:15px !important}
 }
 @media (max-width:640px){
 .wrap{padding:0 6px !important}
@@ -50,19 +54,29 @@ a:hover{filter:brightness(0.92)}
 .card h2{font-size:16px !important;line-height:1.3}
 .card .repo{font-size:11px !important;overflow-wrap:anywhere}
 .card p{font-size:13px !important;line-height:1.45 !important}
-.card .btns{flex-direction:column !important;flex-wrap:nowrap !important;gap:6px !important}
-.card .btns a{width:100%;box-sizing:border-box;min-height:44px !important;padding:0 8px !important;font-size:14px !important}
 .top{padding:16px 4px 14px !important;gap:10px !important}
 .wrap footer{padding:16px 4px 28px !important}
 .top p{font-size:17px !important}
 }
 /* Apple-style: 눌림은 손가락 내려가는 순간 바로, 카드 제목은 크기에 맞춘 자간, 포커스는 항상 보이게 */
-.btns a,.install-btn{transition:transform 120ms ease-out,background-color 200ms ease-out,border-color 200ms ease-out}
-.btns a:active,.install-btn:active{transform:scale(.97)}
+.install-btn{transition:transform 120ms ease-out,background-color 200ms ease-out,border-color 200ms ease-out}
+.install-btn:active{transform:scale(.97)}
 .card{transition:box-shadow 250ms ease-out}
 @media (hover:hover){.card:hover{box-shadow:0 8px 24px rgba(20,32,27,.08)}}
 .card h2{letter-spacing:-0.015em !important}
 a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
+/* 카드 전체가 하나의 링크: 제목 링크의 ::after가 카드를 덮고, GitHub·비밀번호 칸만 그 위에 둔다 */
+.card{position:relative}
+.card p{word-break:keep-all}
+.go{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;text-align:left;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* filter·transform이 걸리면 ::after가 제목 크기로 줄어 카드 클릭이 끊긴다 */
+.go:hover{filter:none}
+.go::after{content:"";position:absolute;inset:0;z-index:2;border-radius:16px}
+.go:focus-visible{outline:none}
+.go:focus-visible::after{outline:3px solid #1F6B4F;outline-offset:2px}
+.go:active::after{background:rgba(31,107,79,.07)}
+.gh,.lock-form{position:relative;z-index:3}
+.gh{display:inline-block;padding:4px 0;margin:-4px 0 -4px 8px;color:#1F6B4F;font-weight:700;white-space:nowrap}
 /* 비밀번호 기억 */
 .lock-keep{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;white-space:nowrap;font-size:13px;color:#3F5248}
 .lock-keep label{display:inline-flex;align-items:center;gap:6px;min-height:28px;cursor:pointer}
@@ -138,8 +152,8 @@ box-sizing:border-box;width:100%;max-width:620px;margin:0 auto 40px;background:#
 @media (max-width:480px){.dash{padding:14px 12px 12px}.dash-pay{grid-template-columns:1fr 1fr;justify-content:stretch}}
 @media (prefers-reduced-motion:reduce){.dash *,.dash ::before{transition-duration:0s !important}}
 @media (prefers-reduced-motion:reduce){
-.btns a,.install-btn,.card{transition:none !important}
-.btns a:active,.install-btn:active{transform:none !important}
+.install-btn,.card{transition:none !important}
+.install-btn:active{transform:none !important}
 }
 </style>
 </head>
@@ -169,288 +183,240 @@ box-sizing:border-box;width:100%;max-width:620px;margin:0 auto 40px;background:#
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden">
 <span class="rank" style="position: absolute; top: 0; left: 0; z-index: 1; min-width: 31px; box-sizing: border-box; text-align: center; padding: 1px 8px 3px; border-radius: 0 0 14px 0; background: #FF5C5C; color: #FFFFFF; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em">1</span>
-<a href="https://lloydknam.github.io/AIBudget/" target="_blank" rel="noopener noreferrer" aria-label="예산프리즘 열기" style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/aibudget-v4.webp" alt="예산프리즘 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<div style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/aibudget-v4.webp" alt="예산프리즘 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #DCE8F6; color: #1B4577; font-size: 13px; font-weight: 700">웹사이트</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>운영 중</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">클사무관의 <span style="color: #1F6B4F">예산프리즘</span></h2>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><a class="go" href="https://lloydknam.github.io/AIBudget/" target="_blank" rel="noopener noreferrer">클사무관의 <span style="color: #1F6B4F">예산프리즘</span></a></h2>
 <div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">AIBudget</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">예산 지도·트리·목록 탐색. 2024~2027 나라 예산 세부사업 1만여 개를 검색하고, 예산 지도에서 분야·부처별로 한 단계씩 눌러 들어가 봐요.</p>
-</div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://lloydknam.github.io/AIBudget/" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">바로 보기 ↗</a>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">나라 예산 사업 1만여 개를 지도에서 분야·부처별로 찾아봐요.</p>
 </div>
 </article>
 
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden">
 <span class="rank" style="position: absolute; top: 0; left: 0; z-index: 1; min-width: 31px; box-sizing: border-box; text-align: center; padding: 1px 8px 3px; border-radius: 0 0 14px 0; background: #FF9F43; color: #14201B; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em">2</span>
-<a href="https://lloydknam.github.io/AssemblyData/" target="_blank" rel="noopener noreferrer" aria-label="클사무관의 국회프리즘 열기" style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/assemblydata-v3.webp" alt="클사무관의 국회프리즘 오늘의 국회 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<div style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/assemblydata-v3.webp" alt="클사무관의 국회프리즘 오늘의 국회 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #DCE8F6; color: #1B4577; font-size: 13px; font-weight: 700">웹사이트</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>운영 중</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">클사무관의 <span style="color: #1F6B4F">국회프리즘</span></h2>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><a class="go" href="https://lloydknam.github.io/AssemblyData/" target="_blank" rel="noopener noreferrer">클사무관의 <span style="color: #1F6B4F">국회프리즘</span></a></h2>
 <div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">AssemblyData</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">22대 국회의 의원·법안·표결·회의·위원회를 한곳에서. 법안이 어디까지 갔는지, 누가 찬성·반대했는지 보고, 국회지도에서 정당→위원회→의원으로 눌러 들어가 봐요.</p>
-</div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://lloydknam.github.io/AssemblyData/" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">바로 보기 ↗</a>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">22대 국회의 의원·법안·표결·회의를 한곳에서 찾아봐요.</p>
 </div>
 </article>
 
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden; background: #EEF3FA; border: 1px solid #D5DED8; box-sizing: border-box; display: flex; align-items: center; padding: 8px">
 <span class="rank" style="position: absolute; top: 0; left: 0; z-index: 1; min-width: 31px; box-sizing: border-box; text-align: center; padding: 1px 8px 3px; border-radius: 0 0 14px 0; background: #FF9F43; color: #14201B; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em">3</span>
-<a href="https://lloydknam.github.io/life-stats/hexmap/" target="_blank" rel="noopener noreferrer" aria-label="클사무관의 라이프맵 열기" style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/lifemap.gif" alt="클사무관의 라이프맵 — 시군구 자연증가율 연도별 변화" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<div style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/lifemap.gif" alt="클사무관의 라이프맵 — 시군구 자연증가율 연도별 변화" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #DCE8F6; color: #1B4577; font-size: 13px; font-weight: 700">웹사이트</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>운영 중</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">클사무관의 <span style="color: #1F6B4F">라이프맵</span></h2>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><a class="go" href="https://lloydknam.github.io/life-stats/hexmap/" target="_blank" rel="noopener noreferrer">클사무관의 <span style="color: #1F6B4F">라이프맵</span></a></h2>
 <div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">life-stats #hexmap</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">대한민국을 2km 육각형 약 3만 칸으로 나눠 지형·인구·재정을 지도에서 봐요.</p>
-</div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://lloydknam.github.io/life-stats/hexmap/" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">바로 보기 ↗</a>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">지형·인구·재정을 2km 육각형 지도로 봐요.</p>
 </div>
 </article>
 
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden">
 <span class="rank" style="position: absolute; top: 0; left: 0; z-index: 1; min-width: 31px; box-sizing: border-box; text-align: center; padding: 1px 8px 3px; border-radius: 0 0 14px 0; background: #FFD93D; color: #14201B; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em">4</span>
-<a href="https://lloydknam.github.io/gapminder/" target="_blank" rel="noopener noreferrer" aria-label="클사무관의 Global Stats 열기" style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/gapminder.webp" alt="클사무관의 Global Stats 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<div style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/gapminder.webp" alt="클사무관의 Global Stats 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #DCE8F6; color: #1B4577; font-size: 13px; font-weight: 700">웹사이트</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>운영 중</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">클사무관의 <span style="color: #1F6B4F">Global Stats</span></h2>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><a class="go" href="https://lloydknam.github.io/gapminder/" target="_blank" rel="noopener noreferrer">클사무관의 <span style="color: #1F6B4F">Global Stats</span></a></h2>
 <div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">gapminder</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">OECD 38개국 지표를 골라 연도별 변화를 버블차트로 돌려볼 수 있어요.</p>
-</div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://lloydknam.github.io/gapminder/" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">바로 보기 ↗</a>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">OECD 38개국 지표를 버블차트로 봐요.</p>
 </div>
 </article>
 
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden">
 <span class="rank" style="position: absolute; top: 0; left: 0; z-index: 1; min-width: 31px; box-sizing: border-box; text-align: center; padding: 1px 8px 3px; border-radius: 0 0 14px 0; background: #4ECB71; color: #14201B; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em">5</span>
-<a href="https://lloydknam.github.io/korea-gdpnow/" target="_blank" rel="noopener noreferrer" aria-label="GDPNow캐스트 열기" style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/gdpnow.webp" alt="GDPNow캐스트 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<div style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/gdpnow.webp" alt="GDPNow캐스트 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #DCE8F6; color: #1B4577; font-size: 13px; font-weight: 700">웹사이트</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>운영 중</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">GDPNow캐스트</h2>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><a class="go" href="https://lloydknam.github.io/korea-gdpnow/" target="_blank" rel="noopener noreferrer">GDPNow캐스트</a></h2>
 <div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">korea-gdpnow</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">한국 경제성장률을 실시간으로 추정하는 한국판 GDPNow예요.</p>
-</div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://lloydknam.github.io/korea-gdpnow/" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">바로 보기 ↗</a>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">한국 경제성장률을 실시간으로 추정해요.</p>
 </div>
 </article>
 
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden">
 <span class="rank" style="position: absolute; top: 0; left: 0; z-index: 1; min-width: 31px; box-sizing: border-box; text-align: center; padding: 1px 8px 3px; border-radius: 0 0 14px 0; background: #4DA3FF; color: #FFFFFF; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em">6</span>
-<a href="https://t.me/morningeditorialsbyclsamugwan" target="_blank" rel="noopener noreferrer" aria-label="클사무관의 간밤의 여론흐름 열기" style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/clsamugwan-v2.webp" alt="클사무관의 간밤의 여론흐름 프로필 이미지" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<div style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/clsamugwan-v2.webp" alt="클사무관의 간밤의 여론흐름 프로필 이미지" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #D8EBDF; color: #0F4D38; font-size: 13px; font-weight: 700">텔레그램 봇</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>운영 중</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">클사무관의 <span style="color: #1F6B4F">간밤의 여론흐름</span></h2>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><a class="go" href="https://t.me/morningeditorialsbyclsamugwan" target="_blank" rel="noopener noreferrer">클사무관의 <span style="color: #1F6B4F">간밤의 여론흐름</span></a></h2>
 <div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">morning-editorials</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">아침 조간 사설을 모아 간밤의 여론 흐름을 짚어줘요.</p>
-</div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://t.me/morningeditorialsbyclsamugwan" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">텔레그램 열기 ↗</a>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">조간 사설로 간밤의 여론을 짚어요.</p>
 </div>
 </article>
 
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden">
 <span class="rank" style="position: absolute; top: 0; left: 0; z-index: 1; min-width: 31px; box-sizing: border-box; text-align: center; padding: 1px 8px 3px; border-radius: 0 0 14px 0; background: #7C6CFF; color: #FFFFFF; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em">7</span>
-<a href="https://lloydknam.github.io/eodigallae/" target="_blank" rel="noopener noreferrer" aria-label="어디갈래 열기" style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/eodigallae.webp" alt="어디갈래 앱 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<div style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/eodigallae.webp" alt="어디갈래 앱 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #F8E9C4; color: #6A4300; font-size: 13px; font-weight: 700">앱</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>웹앱 운영 중 · 플레이스토어 준비 중</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">어디갈래</h2>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><a class="go" href="https://lloydknam.github.io/eodigallae/" target="_blank" rel="noopener noreferrer">어디갈래</a></h2>
 <div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">eodigallae</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">국내 여행 코스를 짜주는 플래너 앱이에요.</p>
-</div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://lloydknam.github.io/eodigallae/" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">바로 보기 ↗</a>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">국내 여행 코스를 짜줘요.</p>
 </div>
 </article>
 
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden">
 <span class="rank" style="position: absolute; top: 0; left: 0; z-index: 1; min-width: 31px; box-sizing: border-box; text-align: center; padding: 1px 8px 3px; border-radius: 0 0 14px 0; background: #C86BFA; color: #FFFFFF; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em">8</span>
-<a href="https://lloydknam.github.io/econ-dashboard/" target="_blank" rel="noopener noreferrer" aria-label="클사무관의 경제 터미널 열기" style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/econ.webp" alt="클사무관의 경제 터미널 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<div style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/econ.webp" alt="클사무관의 경제 터미널 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #DCE8F6; color: #1B4577; font-size: 13px; font-weight: 700">웹사이트</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>운영 중</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">클사무관의 <span style="color: #1F6B4F">경제 터미널</span></h2>
-<div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">econ-dashboard</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">금융·경제·재정·예산·예측시장·미국 지표 200여 개를 차트로. 손가락으로 짚으면 값이 보이고, 볼 지표는 직접 골라요.</p>
-</div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://lloydknam.github.io/econ-dashboard/" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">바로 보기 ↗</a>
-<a href="https://github.com/lloydknam/econ-dashboard" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1.5px solid #14201B; color: #14201B; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><a class="go" href="https://lloydknam.github.io/econ-dashboard/" target="_blank" rel="noopener noreferrer">클사무관의 <span style="color: #1F6B4F">경제 터미널</span></a></h2>
+<div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">econ-dashboard <a class="gh" href="https://github.com/lloydknam/econ-dashboard" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">금융·경제·재정 지표 200여 개를 차트로 봐요.</p>
 </div>
 </article>
 
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden">
 <span class="rank" style="position: absolute; top: 0; left: 0; z-index: 1; min-width: 31px; box-sizing: border-box; text-align: center; padding: 1px 8px 3px; border-radius: 0 0 14px 0; background: #FF5C5C; color: #FFFFFF; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em">9</span>
-<a href="https://lloydknam.github.io/eodigallae/#crowd" target="_blank" rel="noopener noreferrer" aria-label="인파지도 열기" style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/crowdmap.webp" alt="서울 실시간 인파지도 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<div style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/crowdmap.webp" alt="서울 실시간 인파지도 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #DCE8F6; color: #1B4577; font-size: 13px; font-weight: 700">웹사이트</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>운영 중 · 실시간</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">인파지도</h2>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><a class="go" href="https://lloydknam.github.io/eodigallae/#crowd" target="_blank" rel="noopener noreferrer">인파지도</a></h2>
 <div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">eodigallae #crowd</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">서울 주요 121곳에 지금 사람이 얼마나 몰렸는지 지도로 보여줘요.</p>
-</div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://lloydknam.github.io/eodigallae/#crowd" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">바로 보기 ↗</a>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">서울 121곳의 지금 혼잡도를 봐요.</p>
 </div>
 </article>
 
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden; background: #EEF3FA; border: 1px solid #D5DED8; box-sizing: border-box; display: flex; align-items: center; padding: 8px">
 <span class="rank" style="position: absolute; top: 0; left: 0; z-index: 1; min-width: 31px; box-sizing: border-box; text-align: center; padding: 1px 8px 3px; border-radius: 0 0 14px 0; background: #FF9F43; color: #14201B; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em">10</span>
-<a href="https://lloydknam.github.io/life-stats/" target="_blank" rel="noopener noreferrer" aria-label="클사무관의 라이프 인덱스 열기" style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/lifeindex.webp" alt="클사무관의 라이프 인덱스" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<div style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/lifeindex.webp" alt="클사무관의 라이프 인덱스" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #DCE8F6; color: #1B4577; font-size: 13px; font-weight: 700">웹사이트</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>운영 중</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">클사무관의 <span style="color: #1F6B4F">라이프 인덱스</span></h2>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><a class="go" href="https://lloydknam.github.io/life-stats/" target="_blank" rel="noopener noreferrer">클사무관의 <span style="color: #1F6B4F">라이프 인덱스</span></a></h2>
 <div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">life-stats</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">시군구별 삶의 질과 사회경제지표를 순위로 비교해요.</p>
-</div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://lloydknam.github.io/life-stats/" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">바로 보기 ↗</a>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">시군구별 삶의 질을 순위로 비교해요.</p>
 </div>
 </article>
 
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden">
 <span class="rank" style="position: absolute; top: 0; left: 0; z-index: 1; min-width: 31px; box-sizing: border-box; text-align: center; padding: 1px 8px 3px; border-radius: 0 0 14px 0; background: #FFD93D; color: #14201B; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em">11</span>
-<a href="https://t.me/clsamugwan" target="_blank" rel="noopener noreferrer" aria-label="클사무관의 글로벌 브리프 열기" style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/globaldesk.webp" alt="Global Desk 로고 이미지" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<div style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/globaldesk.webp" alt="Global Desk 로고 이미지" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #D8EBDF; color: #0F4D38; font-size: 13px; font-weight: 700">텔레그램 봇</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>운영 중</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">클사무관의 <span style="color: #1F6B4F">글로벌 브리프</span></h2>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><a class="go" href="https://t.me/clsamugwan" target="_blank" rel="noopener noreferrer">클사무관의 <span style="color: #1F6B4F">글로벌 브리프</span></a></h2>
 <div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">GlobalDesk-brief</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">해외 주요 이슈를 정리해 클사무관 텔레그램으로 전해줘요.</p>
-</div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://t.me/clsamugwan" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">텔레그램 열기 ↗</a>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">해외 주요 이슈를 전해줘요.</p>
 </div>
 </article>
 
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden">
 <span class="rank" style="position: absolute; top: 0; left: 0; z-index: 1; min-width: 31px; box-sizing: border-box; text-align: center; padding: 1px 8px 3px; border-radius: 0 0 14px 0; background: #4ECB71; color: #14201B; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em">12</span>
-<a href="https://lloydknam.github.io/kospi-treemap/" target="_blank" rel="noopener noreferrer" aria-label="KOSPI 시총 트리맵 열기" style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/treemap.webp" alt="KOSPI 시총 트리맵 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<div style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/treemap.webp" alt="KOSPI 시총 트리맵 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #E9E0F5; color: #4A2D78; font-size: 13px; font-weight: 700">영상</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>운영 중</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">KOSPI 시총 트리맵</h2>
-<div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">kospi-treemap</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">올해 1월부터 코스피 시가총액 변화를 일별 영상으로 보여줘요.</p>
-</div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://lloydknam.github.io/kospi-treemap/" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">바로 보기 ↗</a>
-<a href="https://github.com/lloydknam/kospi-treemap" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1.5px solid #14201B; color: #14201B; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><a class="go" href="https://lloydknam.github.io/kospi-treemap/" target="_blank" rel="noopener noreferrer">KOSPI 시총 트리맵</a></h2>
+<div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">kospi-treemap <a class="gh" href="https://github.com/lloydknam/kospi-treemap" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">코스피 시총의 일별 변화를 영상으로 봐요.</p>
 </div>
 </article>
 
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden">
 <span class="rank" style="position: absolute; top: 0; left: 0; z-index: 1; min-width: 31px; box-sizing: border-box; text-align: center; padding: 1px 8px 3px; border-radius: 0 0 14px 0; background: #4DA3FF; color: #FFFFFF; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em">13</span>
-<a href="https://lloydknam.github.io/sejong-lunch/" target="_blank" rel="noopener noreferrer" aria-label="맛집지도 열기" style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/matjip-map-v2.webp" alt="맛집지도 앱 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<div style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/matjip-map-v2.webp" alt="맛집지도 앱 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #F8E9C4; color: #6A4300; font-size: 13px; font-weight: 700">앱</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>운영 중</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">맛집지도</h2>
-<div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">sejong-lunch</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">여의도와 세종청사 맛집을 지도에서 찾고, 금배지·증권맨 식권으로 뽑아봐요.</p>
-</div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://lloydknam.github.io/sejong-lunch/" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">바로 보기 ↗</a>
-<a href="https://github.com/lloydknam/sejong-lunch" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1.5px solid #14201B; color: #14201B; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><a class="go" href="https://lloydknam.github.io/sejong-lunch/" target="_blank" rel="noopener noreferrer">맛집지도</a></h2>
+<div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">sejong-lunch <a class="gh" href="https://github.com/lloydknam/sejong-lunch" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">여의도·세종청사 맛집을 지도에서 찾아요.</p>
 </div>
 </article>
 
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden">
 <span class="rank" style="position: absolute; top: 0; left: 0; z-index: 1; min-width: 31px; box-sizing: border-box; text-align: center; padding: 1px 8px 3px; border-radius: 0 0 14px 0; background: #7C6CFF; color: #FFFFFF; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em">14</span>
-<a href="https://t.me/clsamugwan_econ" target="_blank" rel="noopener noreferrer" aria-label="클사무관의 경제지표 열기" style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/macro.webp" alt="클사무관의 경제지표 차트 모음" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<div style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/macro.webp" alt="클사무관의 경제지표 차트 모음" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #D8EBDF; color: #0F4D38; font-size: 13px; font-weight: 700">텔레그램 봇</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>운영 중</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">클사무관의 <span style="color: #1F6B4F">경제지표</span></h2>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><a class="go" href="https://t.me/clsamugwan_econ" target="_blank" rel="noopener noreferrer">클사무관의 <span style="color: #1F6B4F">경제지표</span></a></h2>
 <div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">macro-telegram</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">주요 경제지표를 매일 차트로 묶어 텔레그램 채널에 띄워줘요.</p>
-</div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://t.me/clsamugwan_econ" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">텔레그램 열기 ↗</a>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">주요 경제지표 차트를 매일 보내줘요.</p>
 </div>
 </article>
 
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden">
 <span class="rank" style="position: absolute; top: 0; left: 0; z-index: 1; min-width: 31px; box-sizing: border-box; text-align: center; padding: 1px 8px 3px; border-radius: 0 0 14px 0; background: #C86BFA; color: #FFFFFF; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em">15</span>
-<a href="https://t.me/approvaltracker" target="_blank" rel="noopener noreferrer" aria-label="국정지지율 트랙커 열기" style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/approval.webp" alt="국정지지율 트랙커 차트" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<div style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/approval.webp" alt="국정지지율 트랙커 차트" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #D8EBDF; color: #0F4D38; font-size: 13px; font-weight: 700">텔레그램 봇</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>운영 중</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">국정지지율 트랙커</h2>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><a class="go" href="https://t.me/approvaltracker" target="_blank" rel="noopener noreferrer">국정지지율 트랙커</a></h2>
 <div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">approval-tracker</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">대통령 국정수행 평가 3사 조사를 모아 일요일 아침 텔레그램으로 보내줘요.</p>
-</div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://t.me/approvaltracker" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">텔레그램 열기 ↗</a>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">3사 여론조사를 모아 일요일마다 보내줘요.</p>
 </div>
 </article>
 
@@ -459,20 +425,16 @@ box-sizing:border-box;width:100%;max-width:620px;margin:0 auto 40px;background:#
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden">
 <span class="rank" style="position: absolute; top: 0; left: 0; z-index: 1; min-width: 31px; box-sizing: border-box; text-align: center; padding: 1px 8px 3px; border-radius: 0 0 14px 0; background: #FF9F43; color: #14201B; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em">16</span>
-<a href="https://lloydknam.github.io/housing-map/" target="_blank" rel="noopener noreferrer" aria-label="클사무관의 주택공급 지도 열기" style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/housing.webp" alt="클사무관의 주택공급 지도 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<div style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/housing.webp" alt="클사무관의 주택공급 지도 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #DCE8F6; color: #1B4577; font-size: 13px; font-weight: 700">웹사이트</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>운영 중</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">클사무관의 <span style="color: #1F6B4F">주택공급 지도</span></h2>
-<div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">housing-map</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">국토부 월간 주택통계를 시도별 지도로 보고, 최근 20년 추이까지 한눈에 비교해요.</p>
-</div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://lloydknam.github.io/housing-map/" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">바로 보기 ↗</a>
-<a href="https://github.com/lloydknam/housing-map" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1.5px solid #14201B; color: #14201B; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><a class="go" href="https://lloydknam.github.io/housing-map/" target="_blank" rel="noopener noreferrer">클사무관의 <span style="color: #1F6B4F">주택공급 지도</span></a></h2>
+<div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">housing-map <a class="gh" href="https://github.com/lloydknam/housing-map" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">시도별 주택공급과 20년 추이를 지도로 봐요.</p>
 </div>
 </article>
 
@@ -481,44 +443,37 @@ box-sizing:border-box;width:100%;max-width:620px;margin:0 auto 40px;background:#
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden">
 <span class="rank" style="position: absolute; top: 0; left: 0; z-index: 1; min-width: 31px; box-sizing: border-box; text-align: center; padding: 1px 8px 3px; border-radius: 0 0 14px 0; background: #4ECB71; color: #14201B; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em">18</span>
-<button type="button" class="lock-open" data-lock="reelect" aria-label="국회의원 지도 — 비밀번호 입력창 열기" style="display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer"><img loading="lazy" decoding="async" src="assets/reelect-v2.webp" alt="국회의원 지도 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
+<div style="display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; "><img loading="lazy" decoding="async" src="assets/reelect-v2.webp" alt="국회의원 지도 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #DCE8F6; color: #1B4577; font-size: 13px; font-weight: 700">웹사이트</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #8A948C"></span>비공개 · 비밀번호</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">국회의원 지도</h2>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><button type="button" class="go lock-open" data-lock="reelect">국회의원 지도</button></h2>
 <div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">reelect-map</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">23대 총선(2028.4)에서 지역구 현역 253명이 다시 당선될 확률을 지도로. 정당 지지율·권역 여론을 주 3회 반영하고, 슬라이더로 전국 표심을 바꿔 가며 볼 수 있어요.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">지역구 현역 253명의 재선 확률을 지도로 봐요.</p>
 <form class="lock-form" data-lock="reelect" hidden style="flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px">
 <input type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="비밀번호" placeholder="비밀번호" style="flex: 1 1 80px; width: 80px; min-width: 0; max-width: 128px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1.5px solid #A9BBB0; border-radius: 10px; font-size: 16px; font-family: inherit; letter-spacing: 0.2em">
 <button type="submit" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">열기 ↗</button>
 <span class="lock-msg" role="status" aria-live="polite" style="font-size: 14px; color: #3F5248"></span>
 </form>
 </div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<button type="button" class="lock-open" data-lock="reelect" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">🔒 비밀번호로 보기</button>
-</div>
 </article>
 
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden">
 <span class="rank" style="position: absolute; top: 0; left: 0; z-index: 1; min-width: 31px; box-sizing: border-box; text-align: center; padding: 1px 8px 3px; border-radius: 0 0 14px 0; background: #FF5C5C; color: #FFFFFF; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em">19</span>
-<a href="https://lloydknam.github.io/games/" target="_blank" rel="noopener noreferrer" aria-label="Games 열기" style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/games-thumb-v2.webp" alt="Games 게임 선택 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></a>
+<div style="display: block; width: 100%; height: 100%"><img loading="lazy" decoding="async" src="assets/games-thumb-v2.webp" alt="Games 게임 선택 화면" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #F6E4CC; color: #7A4510; font-size: 13px; font-weight: 700">게임</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>운영 중</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">Games</h2>
-<div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">games</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">부캉이 탈출작전, 벽돌깨기, 미로 탈출, Pong, 테트리스, 2048, 플래피 버드, 스네이크, 지뢰찾기, 우주 슈팅을 한 곳에서 골라 플레이하세요.</p>
-</div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://lloydknam.github.io/games/" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">바로 보기 ↗</a>
-<a href="https://github.com/lloydknam/games" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1.5px solid #14201B; color: #14201B; font-size: 15px; font-weight: 700" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><a class="go" href="https://lloydknam.github.io/games/" target="_blank" rel="noopener noreferrer">Games</a></h2>
+<div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">games <a class="gh" href="https://github.com/lloydknam/games" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">테트리스, 2048 등 미니게임 10가지.</p>
 </div>
 </article>
 
@@ -529,24 +484,21 @@ box-sizing:border-box;width:100%;max-width:620px;margin:0 auto 40px;background:#
 <!-- Analytics 메뉴 -->
 <article class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 16px">
 <div class="thumb" style="position: relative; flex: 0 1 260px; min-width: 200px; height: 150px; border-radius: 12px; overflow: hidden">
-<button type="button" class="lock-open" data-lock="analytics" aria-label="Analytics — 비밀번호 입력창 열기" style="display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; background: linear-gradient(135deg, #E0EFF1 0%, #7FB3BF 60%, #1D5A66 100%); padding: 0; border: 0; font-family: inherit; cursor: pointer"><span style="font-size: 26px; font-weight: 900; letter-spacing: 0.04em; color: #FFFFFF; text-shadow: 0 2px 8px rgba(0,0,0,.35)">Analytics</span></button>
+<div style="display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; background: linear-gradient(135deg, #E0EFF1 0%, #7FB3BF 60%, #1D5A66 100%); padding: 0; border: 0; font-family: inherit; "><span style="font-size: 26px; font-weight: 900; letter-spacing: 0.04em; color: #FFFFFF; text-shadow: 0 2px 8px rgba(0,0,0,.35)">Analytics</span></div>
 </div>
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #E0EFF1; color: #1D5A66; font-size: 13px; font-weight: 700">analytics</span>
 <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #8A948C"></span>비공개 · 비밀번호</span>
 </div>
-<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">Analytics</h2>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em"><button type="button" class="go lock-open" data-lock="analytics">Analytics</button></h2>
 <div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">Analytics</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">IMF 30년, 국채금리 3D, 청년 고용 통계, TVET 예산 지도, 성과보고서 분석 등 분석 실험을 한 곳에서 골라 보세요.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">IMF 30년, 국채금리 3D 등 분석 실험 모음.</p>
 <form class="lock-form" data-lock="analytics" hidden style="flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px">
 <input type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="비밀번호" placeholder="비밀번호" style="flex: 1 1 80px; width: 80px; min-width: 0; max-width: 128px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1.5px solid #A9BBB0; border-radius: 10px; font-size: 16px; font-family: inherit; letter-spacing: 0.2em">
 <button type="submit" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">열기 ↗</button>
 <span class="lock-msg" role="status" aria-live="polite" style="font-size: 14px; color: #3F5248"></span>
 </form>
-</div>
-<div class="btns" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px">
-<button type="button" class="lock-open" data-lock="analytics" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">🔒 비밀번호로 보기</button>
 </div>
 </article>
 
@@ -767,21 +719,19 @@ box-sizing:border-box;width:100%;max-width:620px;margin:0 auto 40px;background:#
   var PIN = 'lockPin', forms = document.querySelectorAll('.lock-form');
   function saved() { try { return localStorage.getItem(PIN) || ''; } catch (e) { return ''; } }
   function save(pin) { try { if (pin) localStorage.setItem(PIN, pin); else localStorage.removeItem(PIN); } catch (e) { /* 저장이 막힌 브라우저 */ } }
-  function openers(id) { return document.querySelectorAll('.btns .lock-open[data-lock="' + id + '"]'); }
   function fill() {
     var pin = saved();
     forms.forEach(function (f) {
       f.querySelector('input[type=password]').value = pin;
       f.querySelector('.lock-forget').hidden = !pin;
       if (pin) { f.hidden = false; f.style.display = 'flex'; }
-      openers(f.dataset.lock).forEach(function (b) { b.style.display = pin ? 'none' : 'inline-flex'; });
     });
   }
   document.querySelectorAll('.lock-open').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var f = document.querySelector('.lock-form[data-lock="' + btn.dataset.lock + '"]');
       if (!f) return;
-      if (saved()) { f.requestSubmit(); return; } // 기억해 둔 기기에서는 그림만 눌러도 바로 열린다
+      if (saved()) { f.requestSubmit(); return; } // 기억해 둔 기기에서는 카드만 눌러도 바로 열린다
       f.hidden = false; f.style.display = 'flex';
       f.querySelector('input').focus();
     });
