@@ -63,6 +63,12 @@ a:hover{filter:brightness(0.92)}
 @media (hover:hover){.card:hover{box-shadow:0 8px 24px rgba(20,32,27,.08)}}
 .card h2{letter-spacing:-0.015em !important}
 a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
+/* 비밀번호 기억 */
+.lock-keep{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;white-space:nowrap;font-size:13px;color:#3F5248}
+.lock-keep label{display:inline-flex;align-items:center;gap:6px;min-height:28px;cursor:pointer}
+.lock-keep input{width:16px;height:16px;margin:0;accent-color:#1F6B4F}
+.lock-forget{min-height:28px;padding:0;border:0;background:none;color:#3F5248;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lock-forget[hidden]{display:none}
 /* BGM 자동 시작 스위치 */
 .bgm-auto{display:flex;align-items:center;gap:6px;align-self:flex-start;min-height:28px;padding:0;border:0;background:none;color:#5A6B62;font:inherit;font-size:12px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .bgm-auto[hidden]{display:none}
@@ -486,7 +492,7 @@ box-sizing:border-box;width:100%;max-width:620px;margin:0 auto 40px;background:#
 <div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">reelect-map</div>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">23대 총선(2028.4)에서 지역구 현역 253명이 다시 당선될 확률을 지도로. 정당 지지율·권역 여론을 주 3회 반영하고, 슬라이더로 전국 표심을 바꿔 가며 볼 수 있어요.</p>
 <form class="lock-form" data-lock="reelect" hidden style="flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px">
-<input type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="비밀번호" placeholder="비밀번호" style="width: 128px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1.5px solid #A9BBB0; border-radius: 10px; font-size: 16px; font-family: inherit; letter-spacing: 0.2em">
+<input type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="비밀번호" placeholder="비밀번호" style="flex: 1 1 80px; width: 80px; min-width: 0; max-width: 128px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1.5px solid #A9BBB0; border-radius: 10px; font-size: 16px; font-family: inherit; letter-spacing: 0.2em">
 <button type="submit" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">열기 ↗</button>
 <span class="lock-msg" role="status" aria-live="polite" style="font-size: 14px; color: #3F5248"></span>
 </form>
@@ -534,7 +540,7 @@ box-sizing:border-box;width:100%;max-width:620px;margin:0 auto 40px;background:#
 <div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">Analytics</div>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">IMF 30년, 국채금리 3D, 청년 고용 통계, TVET 예산 지도, 성과보고서 분석 등 분석 실험을 한 곳에서 골라 보세요.</p>
 <form class="lock-form" data-lock="analytics" hidden style="flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px">
-<input type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="비밀번호" placeholder="비밀번호" style="width: 128px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1.5px solid #A9BBB0; border-radius: 10px; font-size: 16px; font-family: inherit; letter-spacing: 0.2em">
+<input type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="비밀번호" placeholder="비밀번호" style="flex: 1 1 80px; width: 80px; min-width: 0; max-width: 128px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1.5px solid #A9BBB0; border-radius: 10px; font-size: 16px; font-family: inherit; letter-spacing: 0.2em">
 <button type="submit" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">열기 ↗</button>
 <span class="lock-msg" role="status" aria-live="polite" style="font-size: 14px; color: #3F5248"></span>
 </form>
@@ -757,25 +763,48 @@ box-sizing:border-box;width:100%;max-width:620px;margin:0 auto 40px;background:#
     var out = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(L.i) }, key, b64(L.c));
     return new TextDecoder().decode(out);
   }
+  // 맞게 넣은 비밀번호를 이 브라우저에만 기억한다(서버로 보내지 않음). 두 카드가 같은 비밀번호라 함께 채운다.
+  var PIN = 'lockPin', forms = document.querySelectorAll('.lock-form');
+  function saved() { try { return localStorage.getItem(PIN) || ''; } catch (e) { return ''; } }
+  function save(pin) { try { if (pin) localStorage.setItem(PIN, pin); else localStorage.removeItem(PIN); } catch (e) { /* 저장이 막힌 브라우저 */ } }
+  function openers(id) { return document.querySelectorAll('.btns .lock-open[data-lock="' + id + '"]'); }
+  function fill() {
+    var pin = saved();
+    forms.forEach(function (f) {
+      f.querySelector('input[type=password]').value = pin;
+      f.querySelector('.lock-forget').hidden = !pin;
+      if (pin) { f.hidden = false; f.style.display = 'flex'; }
+      openers(f.dataset.lock).forEach(function (b) { b.style.display = pin ? 'none' : 'inline-flex'; });
+    });
+  }
   document.querySelectorAll('.lock-open').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var f = document.querySelector('.lock-form[data-lock="' + btn.dataset.lock + '"]');
       if (!f) return;
+      if (saved()) { f.requestSubmit(); return; } // 기억해 둔 기기에서는 그림만 눌러도 바로 열린다
       f.hidden = false; f.style.display = 'flex';
       f.querySelector('input').focus();
     });
   });
-  document.querySelectorAll('.lock-form').forEach(function (f) {
+  forms.forEach(function (f) {
     var input = f.querySelector('input'), msg = f.querySelector('.lock-msg');
+    var row = document.createElement('div');
+    row.className = 'lock-keep';
+    row.innerHTML = '<label><input type="checkbox" checked>이 브라우저에 기억</label><button type="button" class="lock-forget" hidden>저장 지우기</button>';
+    f.appendChild(row);
+    var keep = row.querySelector('input');
+    row.querySelector('button').addEventListener('click', function () {
+      save(''); fill(); msg.textContent = '지웠어요.'; input.focus();
+    });
     f.addEventListener('submit', async function (e) {
       e.preventDefault();
       if (!window.crypto || !crypto.subtle) { msg.textContent = '이 브라우저에서는 열 수 없어요.'; return; }
       msg.textContent = '확인 중…';
       try {
-        var url = await unlock(f.dataset.lock, input.value.trim());
+        var pin = input.value.trim(), url = await unlock(f.dataset.lock, pin);
         var w = window.open(url, '_blank');
         if (w) { try { w.opener = null; } catch (e2) {} }
-        input.value = '';
+        save(keep.checked ? pin : ''); fill();
         // 팝업이 막힌 브라우저(일부 아이폰 사파리 등)는 눌러서 여는 링크로 대신
         msg.innerHTML = '';
         var a = document.createElement('a');
@@ -789,6 +818,7 @@ box-sizing:border-box;width:100%;max-width:620px;margin:0 auto 40px;background:#
       }
     });
   });
+  fill();
 })();
 </script>
 <script>
