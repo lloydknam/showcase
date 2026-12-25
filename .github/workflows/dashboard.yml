@@ -19,8 +19,6 @@ jobs:
         continue-on-error: true
         env:
           BILLING_TOKEN: ${{ secrets.BILLING_TOKEN }}
-          ANTHROPIC_ADMIN_KEY_LLOYDNAM: ${{ secrets.ANTHROPIC_ADMIN_KEY_LLOYDNAM }}
-          ANTHROPIC_ADMIN_KEY_VIENNANAM: ${{ secrets.ANTHROPIC_ADMIN_KEY_VIENNANAM }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/dashboard.py
       - name: 커밋

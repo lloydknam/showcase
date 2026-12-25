@@ -1,10 +1,10 @@
 """쇼케이스 맨 아래 대시보드 자료(data/dashboard.json)를 만든다. 하루 1회 GitHub Actions에서 실행.
 
 - GitHub Actions 사용량: BILLING_TOKEN (fine-grained 토큰, Account permissions → Plan: Read-only)
-- Claude API 비용:       ANTHROPIC_ADMIN_KEY_LLOYDNAM, ANTHROPIC_ADMIN_KEY_VIENNANAM (계정별 Claude Console 조직의 Admin 키)
-키가 없는 쪽은 건너뛰고 이전 값을 그대로 둔다. 키 값은 어디에도 적지 않는다.
+- Claude 남은 크레딧(claude.계정.balance): 공개된 조회 API가 없어 Claude Console 화면의 값을 손으로 옮겨 적는다. 여기서는 건드리지 않는다.
+키 값은 어디에도 적지 않는다.
 """
-import json, os, sys, urllib.error, urllib.parse, urllib.request
+import json, os, sys, urllib.error, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -59,50 +59,21 @@ def github(token, old):
     return out
 
 
-def claude(key):
-    start, by, days, page = f"{MONTH}-01T00:00:00Z", {}, {}, None
-    if NOW.day == 1:   # 1일에는 끝난 날이 아직 없다
-        return {"updated": NOW.strftime("%Y-%m-%d"), "month": MONTH, "total": 0, "days": {}, "items": {}}
-    while True:
-        q = [("starting_at", start), ("ending_at", NOW.strftime("%Y-%m-%dT00:00:00Z")), ("group_by[]", "description"), ("limit", "31")]
-        if page:
-            q.append(("page", page))
-        r = get("https://api.anthropic.com/v1/organizations/cost_report?" + urllib.parse.urlencode(q),
-                {"x-api-key": key, "anthropic-version": "2026-10-21"})
-        for b in r["data"]:
-            for x in b["results"]:
-                usd = float(x["amount"]) / 100   # 센트 단위 문자열로 온다
-                name = x.get("model") or x.get("description") or "기타"
-                by[name] = by.get(name, 0) + usd
-                d = b["starting_at"][:10]
-                days[d] = days.get(d, 0) + usd
-        if not r.get("has_more"):
-            break
-        page = r["next_page"]
-    return {"updated": NOW.strftime("%Y-%m-%d"), "month": MONTH, "total": round(sum(by.values()), 2),
-            "days": {k: round(v, 2) for k, v in sorted(days.items())},
-            "items": {k: round(v, 2) for k, v in sorted(by.items(), key=lambda x: -x[1])[:5]}}
-
-
 def main():
     doc, bad = json.loads(OUT.read_text(encoding="utf-8")), False
-    accounts = doc["claude"]
-    for box, name, env, fn in ((doc, "github", "BILLING_TOKEN", lambda k: github(k, doc.get("github") or {})),
-                               (accounts, "lloydnam", "ANTHROPIC_ADMIN_KEY_LLOYDNAM", claude),
-                               (accounts, "viennanam", "ANTHROPIC_ADMIN_KEY_VIENNANAM", claude)):
-        key = os.environ.get(env, "").strip()
-        if not key:
-            print(f"{name}: {env} 없음 → 이전 값 유지")
-            continue
-        try:
-            box[name] = fn(key)
-            print(f"{name}: 갱신")
-        except urllib.error.HTTPError as e:
-            bad = True
-            print(f"::error::{name}: HTTP {e.code} {e.read().decode('utf-8', 'replace')[:200]}")
-        except Exception as e:  # noqa: BLE001
-            bad = True
-            print(f"::error::{name}: {type(e).__name__} {e}")
+    key = os.environ.get("BILLING_TOKEN", "").strip()
+    if not key:
+        print("github: BILLING_TOKEN 없음 → 이전 값 유지")
+        return 0
+    try:
+        doc["github"] = github(key, doc.get("github") or {})
+        print("github: 갱신")
+    except urllib.error.HTTPError as e:
+        bad = True
+        print(f"::error::github: HTTP {e.code} {e.read().decode('utf-8', 'replace')[:200]}")
+    except Exception as e:  # noqa: BLE001
+        bad = True
+        print(f"::error::github: {type(e).__name__} {e}")
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 1 if bad else 0
 
