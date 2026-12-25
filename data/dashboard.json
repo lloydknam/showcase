@@ -44,8 +44,11 @@
   }
  },
  "claude": {
-  "lloydnam": null,
-  "viennanam": null
+  "viennanam": {
+   "balance": 15.19,
+   "updated": "2026-12-25"
+  },
+  "lloydnam": null
  },
  "plan": {
   "name": "GitHub Pro",

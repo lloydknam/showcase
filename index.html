@@ -556,7 +556,7 @@ a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
 <div><h3>날짜별 자동 실행</h3><div class="dash-days" id="dashDays"></div><div class="dash-axis" id="dashAxis"></div><div class="dash-read" id="dashRead" aria-live="polite"></div></div>
 <div><h3>많이 쓴 레포</h3><div id="dashRepos"></div></div>
 </div>
-<div class="dash-claude"><h3>Claude API 사용량</h3><div class="dash-cols" id="dashClaude"></div></div>
+<div class="dash-claude"><h3>Claude API 남은 크레딧</h3><div class="dash-cols" id="dashClaude"></div></div>
 </section>
 
 </div>
@@ -835,11 +835,10 @@ a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
     Object.keys(d.claude).forEach(function (who) {
       var c = d.claude[who], b = el('div');
       b.appendChild(el('div', 'dash-sub', who));
-      if (!c) b.appendChild(el('div', 'dash-read', '연결 준비 중'));
+      if (!c) b.appendChild(el('div', 'dash-read', '확인 전'));
       else {
-        b.appendChild(el('div', 'dash-big', '$' + c.total.toFixed(2)));
-        b.appendChild(el('div', 'dash-sub', +c.month.slice(5) + '월 누적 · ' + md(c.updated) + ' 기준'));
-        rows(b, c.items, function (v) { return '$' + v.toFixed(2); });
+        b.appendChild(el('div', 'dash-big', '$' + c.balance.toFixed(2)));
+        b.appendChild(el('div', 'dash-sub', (c.balance < 5 ? '⚠️ 얼마 안 남았어요 · ' : '') + md(c.updated) + ' 기준'));
       }
       $('dashClaude').appendChild(b);
     });
