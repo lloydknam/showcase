@@ -43,5 +43,12 @@
    "econ-dashboard": 5.28
   }
  },
- "claude": null
+ "claude": {
+  "lloydnam": null,
+  "viennanam": null
+ },
+ "plan": {
+  "name": "GitHub Pro",
+  "usd_year": 48
+ }
 }
