@@ -782,8 +782,8 @@ box-sizing:border-box;width:100%;max-width:620px;margin:0 auto 40px;background:#
 <script>
 // BGM: 유튜브 IFrame API. 정지 상태로 시작하고, 재생 버튼이나 영상을 눌러야만 음악이 나온다.
 (function () {
-  var VIDEO = 'gFLJX-T7LPk';
-  var LIST = 'PLLslMGUpjMf2z6xfEUiw3nnbdfAJf2d09';
+  var VIDEO = 'Pc7zaSOjVb8';
+  var START = 15; // 초. 끝나면 다시 여기서부터
   var VOLUME = 60;
   var hint = document.getElementById('bgmHint');
   var btn = document.getElementById('bgmSound');
@@ -807,10 +807,13 @@ box-sizing:border-box;width:100%;max-width:620px;margin:0 auto 40px;background:#
     player = new YT.Player('bgmPlayer', {
       width: 160, height: 90,
       videoId: VIDEO,
-      playerVars: { list: LIST, listType: 'playlist', start: 30, autoplay: 0, playsinline: 1, rel: 0, modestbranding: 1 },
+      playerVars: { start: START, autoplay: 0, playsinline: 1, rel: 0, modestbranding: 1 },
       events: {
         onReady: function () { btn.hidden = false; render(); },
-        onStateChange: render
+        onStateChange: function (e) {
+          if (e.data === YT.PlayerState.ENDED) { player.seekTo(START, true); player.playVideo(); }
+          render();
+        }
       }
     });
   };
