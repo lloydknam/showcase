@@ -63,6 +63,17 @@ a:hover{filter:brightness(0.92)}
 @media (hover:hover){.card:hover{box-shadow:0 8px 24px rgba(20,32,27,.08)}}
 .card h2{letter-spacing:-0.015em !important}
 a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
+/* BGM 자동 시작 스위치 */
+.bgm-auto{display:flex;align-items:center;gap:6px;align-self:flex-start;min-height:28px;padding:0;border:0;background:none;color:#5A6B62;font:inherit;font-size:12px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bgm-auto[hidden]{display:none}
+.bgm-auto i{flex:none;width:26px;height:16px;border-radius:8px;background:#84938B;position:relative;transition:background-color 150ms ease}
+.bgm-auto i::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform 150ms cubic-bezier(.23,1,.32,1)}
+.bgm-auto[aria-checked=true]{color:#1F6B4F;font-weight:700}
+.bgm-auto[aria-checked=true] i{background:#1F6B4F}
+.bgm-auto[aria-checked=true] i::after{transform:translateX(10px)}
+.bgm-auto:focus-visible{outline:2px solid #1F6B4F;outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){.bgm-auto i,.bgm-auto i::after{transition:none}}
+@media (forced-colors:active){.bgm-auto i{border:1px solid ButtonText}.bgm-auto i::after{background:ButtonText}}
 /* 조회수 · 대시보드 */
 .hits{display:flex;justify-content:center;gap:10px;margin:0 0 12px;font-size:12px;color:#3F5248}
 .hits[hidden]{display:none}
@@ -547,7 +558,7 @@ box-sizing:border-box;width:100%;max-width:620px;margin:0 auto 40px;background:#
 </div>
 <div class="install-help" id="installHelp" role="status" aria-live="polite" hidden></div>
 
-<!-- 배경음악(BGM): 유튜브 플레이리스트 — 정지 상태로 시작, 재생 버튼을 눌러야 나온다 -->
+<!-- 배경음악(BGM): 유튜브 영상 — 정지로 시작이 기본. '열 때 자동 시작'을 켜면 다음 방문부터 스스로 튼다 -->
 <section class="bgm" aria-label="배경음악" style="padding: 0 0 16px; display: flex; justify-content: center">
 <div style="box-sizing: border-box; width: 100%; max-width: 420px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 12px; padding: 8px; display: flex; align-items: center; gap: 10px">
 <div style="flex: none; width: 160px; height: 90px; border-radius: 8px; overflow: hidden; background: #14201B">
@@ -557,6 +568,7 @@ box-sizing:border-box;width:100%;max-width:620px;margin:0 auto 40px;background:#
 <span style="font-size: 13px; font-weight: 700; color: #26362E">🎵 베란다 BGM</span>
 <span id="bgmHint" style="font-size: 12px; color: #5A6B62"></span>
 <button type="button" id="bgmSound" hidden style="align-self: flex-start; min-height: 36px; padding: 0 14px; border-radius: 999px; border: none; background: #1F6B4F; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">▶ 음악 재생</button>
+<button type="button" id="bgmAuto" class="bgm-auto" role="switch" aria-checked="false" hidden><i aria-hidden="true"></i>열 때 자동 시작</button>
 </div>
 </div>
 </section>
@@ -780,25 +792,48 @@ box-sizing:border-box;width:100%;max-width:620px;margin:0 auto 40px;background:#
 })();
 </script>
 <script>
-// BGM: 유튜브 IFrame API. 정지 상태로 시작하고, 재생 버튼이나 영상을 눌러야만 음악이 나온다.
+// BGM: 유튜브 IFrame API. 기본은 정지로 시작. 자동 시작을 켜 두면 이 기기에 기억했다가 다음에 열 때 튼다.
 (function () {
   var VIDEO = 'Pc7zaSOjVb8';
   var START = 15; // 초. 끝나면 다시 여기서부터
   var VOLUME = 60;
   var hint = document.getElementById('bgmHint');
   var btn = document.getElementById('bgmSound');
+  var auto = document.getElementById('bgmAuto');
+  var KEY = 'bgmAutoStart';
   var player = null;
+  var waiting = false; // 자동 시작을 켰는데 브라우저가 소리를 막아 첫 클릭을 기다리는 중
+  var wantAuto = false;
+  try { wantAuto = localStorage.getItem(KEY) === '1'; } catch (e) { /* 저장이 막힌 브라우저는 정지로 시작 */ }
+
+  function play() { player.unMute(); player.setVolume(VOLUME); player.playVideo(); }
+  function showAuto() { auto.setAttribute('aria-checked', String(wantAuto)); }
+  auto.addEventListener('click', function () {
+    wantAuto = !wantAuto;
+    if (!wantAuto && waiting) { waiting = false; hint.textContent = ''; player.pauseVideo(); }
+    try { localStorage.setItem(KEY, wantAuto ? '1' : '0'); } catch (e) { hint.textContent = '이 브라우저는 설정을 저장하지 못해요'; }
+    showAuto();
+  });
+  // 브라우저는 방문자가 화면을 누르기 전에는 소리를 막는다. 막혔으면 첫 클릭·키 입력 때 튼다.
+  function firstTouch(e) {
+    if (!waiting || (e.target.closest && e.target.closest('.bgm'))) return;
+    waiting = false; hint.textContent = ''; play();
+  }
+  document.addEventListener('click', firstTouch, true);
+  document.addEventListener('keydown', firstTouch, true);
+  showAuto();
 
   function isPlaying() {
     try { var st = player.getPlayerState(); return st === YT.PlayerState.PLAYING || st === YT.PlayerState.BUFFERING; } catch (e) { return false; }
   }
   function render() {
-    btn.textContent = isPlaying() ? '⏸ 음악 멈춤' : '▶ 음악 재생';
-    if (isPlaying()) hint.textContent = '';
+    btn.textContent = !waiting && isPlaying() ? '⏸ 음악 멈춤' : '▶ 음악 재생';
+    if (!waiting && isPlaying()) hint.textContent = '';
   }
   btn.addEventListener('click', function () {
-    if (isPlaying()) { player.pauseVideo(); return; }
-    player.unMute(); player.setVolume(VOLUME); player.playVideo();
+    if (!waiting && isPlaying()) { player.pauseVideo(); return; }
+    waiting = false; hint.textContent = '';
+    play();
     // 일부 휴대폰은 바깥 버튼으로 재생을 막으므로 영상을 직접 누르도록 안내
     setTimeout(function () { if (!isPlaying() && player.getPlayerState() !== YT.PlayerState.PAUSED) hint.textContent = '안 나오면 왼쪽 영상을 눌러주세요'; }, 2500);
   });
@@ -809,9 +844,15 @@ box-sizing:border-box;width:100%;max-width:620px;margin:0 auto 40px;background:#
       videoId: VIDEO,
       playerVars: { start: START, autoplay: 0, playsinline: 1, rel: 0, modestbranding: 1 },
       events: {
-        onReady: function () { btn.hidden = false; render(); },
+        onReady: function () {
+          btn.hidden = false; auto.hidden = false; render();
+          if (!wantAuto) return;
+          waiting = true; play();
+          setTimeout(function () { if (waiting) hint.textContent = '화면을 누르면 음악이 나와요'; }, 2000);
+        },
         onStateChange: function (e) {
           if (e.data === YT.PlayerState.ENDED) { player.seekTo(START, true); player.playVideo(); }
+          if (e.data === YT.PlayerState.PLAYING) { waiting = false; hint.textContent = ''; }
           render();
         }
       }
