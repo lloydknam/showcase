@@ -28,7 +28,7 @@ jobs:
           git add data/dashboard.json
           git diff --cached --quiet && exit 0
           git commit -m "대시보드 자료 갱신 $(TZ=Asia/Seoul date +%F)"
-          git pull --rebase origin main && git push
+          git pull --rebase origin "$GITHUB_REF_NAME" && git push
       - name: 실패 알림
         if: steps.run.outcome == 'failure'
         run: exit 1
