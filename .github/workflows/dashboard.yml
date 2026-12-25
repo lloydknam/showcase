@@ -1,0 +1,35 @@
+name: 대시보드 자료 갱신
+on:
+  schedule:
+    - cron: "23 21 * * *"   # 매일 06:23 KST (공개 레포라 무료)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dashboard
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: 사용량 받기
+        id: run
+        continue-on-error: true
+        env:
+          BILLING_TOKEN: ${{ secrets.BILLING_TOKEN }}
+          ANTHROPIC_ADMIN_KEY: ${{ secrets.ANTHROPIC_ADMIN_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/dashboard.py
+      - name: 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/dashboard.json
+          git diff --cached --quiet && exit 0
+          git commit -m "대시보드 자료 갱신 $(TZ=Asia/Seoul date +%F)"
+          git pull --rebase origin main && git push
+      - name: 실패 알림
+        if: steps.run.outcome == 'failure'
+        run: exit 1
