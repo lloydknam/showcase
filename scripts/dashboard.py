@@ -1,7 +1,7 @@
 """쇼케이스 맨 아래 대시보드 자료(data/dashboard.json)를 만든다. 하루 1회 GitHub Actions에서 실행.
 
 - GitHub Actions 사용량: BILLING_TOKEN (fine-grained 토큰, Account permissions → Plan: Read-only)
-- Claude API 비용:       ANTHROPIC_ADMIN_KEY (Claude Console 조직의 Admin 키)
+- Claude API 비용:       ANTHROPIC_ADMIN_KEY_LLOYDNAM, ANTHROPIC_ADMIN_KEY_VIENNANAM (계정별 Claude Console 조직의 Admin 키)
 키가 없는 쪽은 건너뛰고 이전 값을 그대로 둔다. 키 값은 어디에도 적지 않는다.
 """
 import json, os, sys, urllib.error, urllib.parse, urllib.request
@@ -86,14 +86,16 @@ def claude(key):
 
 def main():
     doc, bad = json.loads(OUT.read_text(encoding="utf-8")), False
-    for name, env, fn in (("github", "BILLING_TOKEN", lambda k: github(k, doc.get("github") or {})),
-                          ("claude", "ANTHROPIC_ADMIN_KEY", claude)):
+    accounts = doc["claude"]
+    for box, name, env, fn in ((doc, "github", "BILLING_TOKEN", lambda k: github(k, doc.get("github") or {})),
+                               (accounts, "lloydnam", "ANTHROPIC_ADMIN_KEY_LLOYDNAM", claude),
+                               (accounts, "viennanam", "ANTHROPIC_ADMIN_KEY_VIENNANAM", claude)):
         key = os.environ.get(env, "").strip()
         if not key:
             print(f"{name}: {env} 없음 → 이전 값 유지")
             continue
         try:
-            doc[name] = fn(key)
+            box[name] = fn(key)
             print(f"{name}: 갱신")
         except urllib.error.HTTPError as e:
             bad = True

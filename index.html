@@ -64,13 +64,16 @@ a:hover{filter:brightness(0.92)}
 .card h2{letter-spacing:-0.015em !important}
 a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
 /* 대시보드 */
-.dash{box-sizing:border-box;width:100%;margin:0 0 20px;background:#FFFFFF;border:1px solid #D5DED8;border-radius:16px;padding:20px}
+.hits{display:flex;justify-content:center;gap:14px;margin:0 0 24px;font-size:14px;color:#3F5248}
+.hits[hidden]{display:none}
+.hits b{color:#14201B;font-variant-numeric:tabular-nums}
+.dash{box-sizing:border-box;width:100%;margin:0 0 56px;background:#FFFFFF;border:1px solid #D5DED8;border-radius:16px;padding:20px}
 .dash[hidden],.dash [hidden]{display:none}
 .dash-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
 .dash h2{margin:0;font-size:24px;font-weight:700;letter-spacing:-.015em}
 .dash h3{margin:0 0 10px;font-size:15px;font-weight:700}
 .dash-sub{font-size:13px;color:#3F5248}
-.dash-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0 24px}
+.dash-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0 24px}
 .dash-tile{background:#F1F4F1;border-radius:12px;padding:14px 16px}
 .dash-tile b{display:block;margin:2px 0;font-size:28px;font-weight:700;letter-spacing:-.02em}
 .dash-meter{height:8px;margin:8px 0 6px;border-radius:4px;background:#D5DED8;overflow:hidden}
@@ -86,8 +89,9 @@ a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
 .dash-row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dash-row i{display:block;height:12px;min-width:2px;border-radius:0 4px 4px 0;background:#1F6B4F}
 .dash-row span:last-child{font-variant-numeric:tabular-nums}
+.dash-big{font-size:24px;font-weight:700;letter-spacing:-.02em}
 .dash-claude{margin-top:24px;padding-top:20px;border-top:1px solid #D5DED8}
-@media (max-width:640px){.dash{padding:16px 14px;border-radius:12px}.dash-tiles{grid-template-columns:1fr 1fr;gap:8px}.dash-tile:first-child{grid-column:1/-1}.dash-tile b{font-size:24px}}
+@media (max-width:640px){.dash{padding:16px 14px;border-radius:12px}.dash-tiles{grid-template-columns:1fr 1fr;gap:8px}.dash-tile b{font-size:24px}}
 @media (prefers-reduced-motion:reduce){
 .btns a,.install-btn,.card{transition:none !important}
 .btns a:active,.install-btn:active{transform:none !important}
@@ -529,19 +533,8 @@ a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
 </div>
 </section>
 
-<!-- 대시보드: data/dashboard.json (scripts/dashboard.py가 하루 1회 갱신) -->
-<section class="dash" id="dash" aria-labelledby="dashTitle" hidden>
-<div class="dash-head"><h2 id="dashTitle">Dashboard</h2><span class="dash-sub" id="dashDate"></span></div>
-<div class="dash-tiles" id="dashTiles"></div>
-<div class="dash-cols">
-<div><h3>날짜별 자동 실행</h3><div class="dash-days" id="dashDays"></div><div class="dash-axis" id="dashAxis"></div><div class="dash-read" id="dashRead" aria-live="polite"></div></div>
-<div><h3>많이 쓴 레포</h3><div id="dashRepos"></div></div>
-</div>
-<div class="dash-claude" id="dashClaude" hidden><h3 id="dashClaudeTitle"></h3><div id="dashClaudeRows"></div></div>
-</section>
-
 <!-- 푸터 -->
-<footer style="padding: 8px 0 56px; display: flex; justify-content: center">
+<footer style="padding: 8px 0 24px; display: flex; justify-content: center">
 <div class="credit" style="box-sizing: border-box; width: 100%; max-width: 420px; background: #FFFFFF; border: 1px solid #D5DED8; border-radius: 16px; padding: 24px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px">
 <a href="https://github.com/lloydknam" style="display: inline-block; max-width: 100%" target="_blank" rel="noopener noreferrer"><img src="assets/lockup-light.svg" alt="Lloyd's Balcony Lab · with claude · GitHub(@lloydknam)" style="width: 360px; max-width: 100%; height: auto; display: block"></a>
 <div aria-hidden="true" style="width: 100%; height: 1px; background: #D5DED8"></div>
@@ -551,6 +544,20 @@ a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
 </figure>
 </div>
 </footer>
+
+<!-- 조회수: worker-hits/ (Cloudflare Worker). 응답이 없으면 숨긴 채 둔다 -->
+<div class="hits" id="hits" hidden>조회수 <span>오늘 <b id="hitsToday"></b></span><span>전체 <b id="hitsTotal"></b></span></div>
+
+<!-- 대시보드: data/dashboard.json (scripts/dashboard.py가 하루 1회 갱신) -->
+<section class="dash" id="dash" aria-labelledby="dashTitle" hidden>
+<div class="dash-head"><h2 id="dashTitle">Dashboard</h2><span class="dash-sub" id="dashDate"></span></div>
+<div class="dash-tiles" id="dashTiles"></div>
+<div class="dash-cols">
+<div><h3>날짜별 자동 실행</h3><div class="dash-days" id="dashDays"></div><div class="dash-axis" id="dashAxis"></div><div class="dash-read" id="dashRead" aria-live="polite"></div></div>
+<div><h3>많이 쓴 레포</h3><div id="dashRepos"></div></div>
+</div>
+<div class="dash-claude"><h3>Claude API 사용량</h3><div class="dash-cols" id="dashClaude"></div></div>
+</section>
 
 </div>
 </div>
@@ -810,7 +817,8 @@ a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
     var used = min(sum(g.private_by_day)), cap = min(g.included), pct = used / cap * 100, mon = +g.month.slice(5) + '월';
     $('dashDate').textContent = 'GitHub 자동 실행 · ' + md(g.updated) + ' 기준';
     tile(mon + ' 무료 한도 사용', n(used) + '분', (pct >= 80 ? '⚠️ ' : '') + n(cap) + '분 중 ' + n(pct) + '% · 비공개 레포만', pct);
-    tile('추가 청구액', '$' + g.billed.toFixed(2), g.billed > 0 ? '⚠️ 한도를 넘었어요' : '✓ 과금 없음');
+    tile(mon + ' 추가 과금', '$' + g.billed.toFixed(2), g.billed > 0 ? '⚠️ 한도를 넘었어요' : '✓ 과금 없음');
+    tile('유료 가입', d.plan.name, '연 $' + d.plan.usd_year + ' · 월 $' + d.plan.usd_year / 12 + '꼴');
     tile('전체 실행 시간', n(min(sum(g.days)) / 60) + '시간', '공개 레포 포함 · 공개는 무료');
     var ks = Object.keys(g.days), max = Math.max.apply(null, ks.map(function (k) { return g.days[k]; })), read = $('dashRead');
     var show = function (k) { read.textContent = md(k) + ' · ' + n(min(g.days[k])) + '분'; };
@@ -824,13 +832,30 @@ a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
     if (ks.length) { $('dashAxis').append(el('span', '', md(ks[0])), el('span', '', md(ks[ks.length - 1])));
       var top = ks.reduce(function (a, k) { return g.days[k] > g.days[a] ? k : a; }); read.textContent = '가장 많은 날: ' + md(top) + ' · ' + n(min(g.days[top])) + '분'; }
     rows($('dashRepos'), g.repos, function (v) { return n(min(v)) + '분'; });
-    var c = d.claude;
-    if (c) {
-      $('dashClaudeTitle').textContent = 'Claude API 비용 · ' + (+c.month.slice(5)) + '월 $' + c.total.toFixed(2);
-      rows($('dashClaudeRows'), c.items, function (v) { return '$' + v.toFixed(2); });
-      $('dashClaude').hidden = false;
-    }
+    Object.keys(d.claude).forEach(function (who) {
+      var c = d.claude[who], b = el('div');
+      b.appendChild(el('div', 'dash-sub', who));
+      if (!c) b.appendChild(el('div', 'dash-read', '연결 준비 중'));
+      else {
+        b.appendChild(el('div', 'dash-big', '$' + c.total.toFixed(2)));
+        b.appendChild(el('div', 'dash-sub', +c.month.slice(5) + '월 누적 · ' + md(c.updated) + ' 기준'));
+        rows(b, c.items, function (v) { return '$' + v.toFixed(2); });
+      }
+      $('dashClaude').appendChild(b);
+    });
     $('dash').hidden = false;
+  }).catch(function () {});
+})();
+</script>
+<script>
+// 조회수: 한 번 열어 둔 동안(새로고침 포함) 1회만 센다
+(function () {
+  var seen = false; try { seen = !!sessionStorage.getItem('hit'); } catch (e) {}
+  fetch('https://showcase-hits.lloydnam.workers.dev/hits', { method: seen ? 'GET' : 'POST' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    try { sessionStorage.setItem('hit', '1'); } catch (e) {}
+    document.getElementById('hitsToday').textContent = d.today.toLocaleString('ko-KR');
+    document.getElementById('hitsTotal').textContent = d.total.toLocaleString('ko-KR');
+    document.getElementById('hits').hidden = false;
   }).catch(function () {});
 })();
 </script>

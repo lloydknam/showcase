@@ -1,0 +1,13 @@
+name = "showcase-hits"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "HITS"
+class_name = "Hits"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Hits"]
