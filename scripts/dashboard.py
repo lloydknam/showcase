@@ -37,12 +37,13 @@ def github(token, old):
                 {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + token})["usageItems"]
     items = [i for i in items if str(i.get("product", "")).lower() == "actions"]
     pub = public_repos()
-    days, repos, priv, billed = {}, {}, {}, 0.0
+    days, repos, priv, cell, billed = {}, {}, {}, {}, 0.0
     for i in items:
         d, repo, g = i["date"][:10], str(i.get("repositoryName") or "").split("/")[-1], float(i["grossAmount"])
         days[d] = days.get(d, 0) + g
         repos[repo] = repos.get(repo, 0) + g
         billed += float(i["netAmount"])
+        cell.setdefault(d, {})[repo] = cell.get(d, {}).get(repo, 0) + g
         if repo not in pub:
             priv[d] = priv.get(d, 0) + g
     # 레포를 공개↔비공개로 바꾸면 지난 날짜의 구분이 틀어지므로, 사흘 넘게 지난 날은 그때 적어 둔 값을 쓴다
@@ -52,11 +53,14 @@ def github(token, old):
     for d, v in priv.items():
         if d > "2026-12-25" and (d not in merged or d >= fresh_from):
             merged[d] = v
-    r2 = lambda m: {k: round(v, 2) for k, v in sorted(m.items())}
-    out = {"updated": NOW.strftime("%Y-%m-%d"), "month": MONTH, "rate": RATE, "included": INCLUDED,
-           "billed": round(billed, 2), "private_by_day": r2(merged), "days": r2(days),
-           "repos": dict(sorted(r2(repos).items(), key=lambda x: -x[1])[:5])}
-    return out
+    r2 = lambda m: {k: round(v, 3) for k, v in sorted(m.items())}
+    top = sorted(repos, key=lambda k: -repos[k])[:5]
+    # 날짜마다 상위 5개 레포의 사용액(top 순서)과 그 외 합계
+    by_day = {d: [round(c.get(k, 0), 3) for k in top] + [round(sum(v for k, v in c.items() if k not in top), 3)]
+              for d, c in sorted(cell.items())}
+    return {"updated": NOW.strftime("%Y-%m-%d"), "month": MONTH, "rate": RATE, "included": INCLUDED,
+            "billed": round(billed, 2), "private_by_day": r2(merged), "repos": top,
+            "others": len(repos) - len(top), "by_day": by_day}
 
 
 def main():
