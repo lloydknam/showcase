@@ -63,6 +63,31 @@ a:hover{filter:brightness(0.92)}
 @media (hover:hover){.card:hover{box-shadow:0 8px 24px rgba(20,32,27,.08)}}
 .card h2{letter-spacing:-0.015em !important}
 a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
+/* 대시보드 */
+.dash{box-sizing:border-box;width:100%;margin:0 0 20px;background:#FFFFFF;border:1px solid #D5DED8;border-radius:16px;padding:20px}
+.dash[hidden],.dash [hidden]{display:none}
+.dash-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.dash h2{margin:0;font-size:24px;font-weight:700;letter-spacing:-.015em}
+.dash h3{margin:0 0 10px;font-size:15px;font-weight:700}
+.dash-sub{font-size:13px;color:#3F5248}
+.dash-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0 24px}
+.dash-tile{background:#F1F4F1;border-radius:12px;padding:14px 16px}
+.dash-tile b{display:block;margin:2px 0;font-size:28px;font-weight:700;letter-spacing:-.02em}
+.dash-meter{height:8px;margin:8px 0 6px;border-radius:4px;background:#D5DED8;overflow:hidden}
+.dash-meter i{display:block;height:100%;border-radius:4px;background:#1F6B4F}
+.dash-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.dash-days{position:relative;display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid #A9BBB0}
+.dash-day{flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;border:0;padding:0;background:none;cursor:default}
+.dash-day i{display:block;width:100%;max-width:18px;border-radius:4px 4px 0 0;background:#1F6B4F}
+.dash-day:hover,.dash-day:focus-visible{background:#F1F4F1}
+.dash-axis{display:flex;justify-content:space-between;margin-top:4px;font-size:12px;color:#3F5248}
+.dash-read{min-height:20px;margin-top:4px;font-size:13px;color:#26362E}
+.dash-row{display:grid;grid-template-columns:minmax(0,9.5em) 1fr auto;align-items:center;gap:10px;min-height:28px;font-size:13px}
+.dash-row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash-row i{display:block;height:12px;min-width:2px;border-radius:0 4px 4px 0;background:#1F6B4F}
+.dash-row span:last-child{font-variant-numeric:tabular-nums}
+.dash-claude{margin-top:24px;padding-top:20px;border-top:1px solid #D5DED8}
+@media (max-width:640px){.dash{padding:16px 14px;border-radius:12px}.dash-tiles{grid-template-columns:1fr 1fr;gap:8px}.dash-tile:first-child{grid-column:1/-1}.dash-tile b{font-size:24px}}
 @media (prefers-reduced-motion:reduce){
 .btns a,.install-btn,.card{transition:none !important}
 .btns a:active,.install-btn:active{transform:none !important}
@@ -253,7 +278,7 @@ a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
 <div class="body" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="padding: 4px 10px; border-radius: 999px; background: #DCE8F6; color: #1B4577; font-size: 13px; font-weight: 700">웹사이트</span>
-<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>운영 중 · 10분마다 갱신</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #3F5248"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F7A5A"></span>운영 중 · 실시간</span>
 </div>
 <h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">인파지도</h2>
 <div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">eodigallae #crowd</div>
@@ -416,7 +441,7 @@ a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
 </div>
 <h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">국회의원 지도</h2>
 <div class="repo" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3F5248">reelect-map</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">23대 총선(2028.4)에서 지역구 현역 253명이 다시 당선될 확률을 지도로. 정당 지지율·권역 여론을 매일 반영하고, 슬라이더로 전국 표심을 바꿔 가며 볼 수 있어요.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #26362E">23대 총선(2028.4)에서 지역구 현역 253명이 다시 당선될 확률을 지도로. 정당 지지율·권역 여론을 주 3회 반영하고, 슬라이더로 전국 표심을 바꿔 가며 볼 수 있어요.</p>
 <form class="lock-form" data-lock="reelect" hidden style="flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px">
 <input type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="비밀번호" placeholder="비밀번호" style="width: 128px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1.5px solid #A9BBB0; border-radius: 10px; font-size: 16px; font-family: inherit; letter-spacing: 0.2em">
 <button type="submit" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #1F6B4F; color: #FFFFFF; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer">열기 ↗</button>
@@ -502,6 +527,17 @@ a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
 <button type="button" id="bgmSound" hidden style="align-self: flex-start; min-height: 36px; padding: 0 14px; border-radius: 999px; border: none; background: #1F6B4F; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">▶ 음악 재생</button>
 </div>
 </div>
+</section>
+
+<!-- 대시보드: data/dashboard.json (scripts/dashboard.py가 하루 1회 갱신) -->
+<section class="dash" id="dash" aria-labelledby="dashTitle" hidden>
+<div class="dash-head"><h2 id="dashTitle">Dashboard</h2><span class="dash-sub" id="dashDate"></span></div>
+<div class="dash-tiles" id="dashTiles"></div>
+<div class="dash-cols">
+<div><h3>날짜별 자동 실행</h3><div class="dash-days" id="dashDays"></div><div class="dash-axis" id="dashAxis"></div><div class="dash-read" id="dashRead" aria-live="polite"></div></div>
+<div><h3>많이 쓴 레포</h3><div id="dashRepos"></div></div>
+</div>
+<div class="dash-claude" id="dashClaude" hidden><h3 id="dashClaudeTitle"></h3><div id="dashClaudeRows"></div></div>
 </section>
 
 <!-- 푸터 -->
@@ -745,6 +781,57 @@ a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
   s.src = 'https://www.youtube.com/iframe_api';
   s.async = true;
   document.head.appendChild(s);
+})();
+</script>
+<script>
+// 대시보드: 자료를 못 받으면 상자를 숨긴 채 둔다
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  var n = function (v) { return Math.round(v).toLocaleString('ko-KR'); };
+  var sum = function (o) { return Object.keys(o).reduce(function (a, k) { return a + o[k]; }, 0); };
+  var md = function (d) { return +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일'; };
+  function rows(box, data, fmt) {
+    var ks = Object.keys(data), max = Math.max.apply(null, ks.map(function (k) { return data[k]; }).concat(0.0001));
+    ks.forEach(function (k) {
+      var r = el('div', 'dash-row'), t = el('span'), i = el('i');
+      i.style.width = data[k] / max * 100 + '%'; t.appendChild(i);
+      var name = el('span', '', k); name.title = k;
+      r.append(name, t, el('span', '', fmt(data[k]))); box.appendChild(r);
+    });
+  }
+  function tile(label, value, note, pct) {
+    var t = el('div', 'dash-tile'); t.append(el('span', 'dash-sub', label), el('b', '', value));
+    if (pct != null) { var m = el('div', 'dash-meter'), i = el('i'); i.style.width = Math.min(100, pct) + '%'; m.appendChild(i); t.appendChild(m); }
+    t.appendChild(el('span', 'dash-sub', note)); $('dashTiles').appendChild(t);
+  }
+  fetch('data/dashboard.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+    var g = d.github, min = function (usd) { return usd / g.rate; };
+    var used = min(sum(g.private_by_day)), cap = min(g.included), pct = used / cap * 100, mon = +g.month.slice(5) + '월';
+    $('dashDate').textContent = 'GitHub 자동 실행 · ' + md(g.updated) + ' 기준';
+    tile(mon + ' 무료 한도 사용', n(used) + '분', (pct >= 80 ? '⚠️ ' : '') + n(cap) + '분 중 ' + n(pct) + '% · 비공개 레포만', pct);
+    tile('추가 청구액', '$' + g.billed.toFixed(2), g.billed > 0 ? '⚠️ 한도를 넘었어요' : '✓ 과금 없음');
+    tile('전체 실행 시간', n(min(sum(g.days)) / 60) + '시간', '공개 레포 포함 · 공개는 무료');
+    var ks = Object.keys(g.days), max = Math.max.apply(null, ks.map(function (k) { return g.days[k]; })), read = $('dashRead');
+    var show = function (k) { read.textContent = md(k) + ' · ' + n(min(g.days[k])) + '분'; };
+    ks.forEach(function (k) {
+      var b = el('button', 'dash-day'), i = el('i'); b.type = 'button';
+      b.setAttribute('aria-label', md(k) + ' ' + n(min(g.days[k])) + '분');
+      i.style.height = Math.max(1, g.days[k] / max * 100) + '%'; b.appendChild(i);
+      ['mouseenter', 'focus', 'click'].forEach(function (ev) { b.addEventListener(ev, function () { show(k); }); });
+      $('dashDays').appendChild(b);
+    });
+    if (ks.length) { $('dashAxis').append(el('span', '', md(ks[0])), el('span', '', md(ks[ks.length - 1])));
+      var top = ks.reduce(function (a, k) { return g.days[k] > g.days[a] ? k : a; }); read.textContent = '가장 많은 날: ' + md(top) + ' · ' + n(min(g.days[top])) + '분'; }
+    rows($('dashRepos'), g.repos, function (v) { return n(min(v)) + '분'; });
+    var c = d.claude;
+    if (c) {
+      $('dashClaudeTitle').textContent = 'Claude API 비용 · ' + (+c.month.slice(5)) + '월 $' + c.total.toFixed(2);
+      rows($('dashClaudeRows'), c.items, function (v) { return '$' + v.toFixed(2); });
+      $('dashClaude').hidden = false;
+    }
+    $('dash').hidden = false;
+  }).catch(function () {});
 })();
 </script>
 </body>
