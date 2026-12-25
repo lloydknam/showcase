@@ -63,35 +63,63 @@ a:hover{filter:brightness(0.92)}
 @media (hover:hover){.card:hover{box-shadow:0 8px 24px rgba(20,32,27,.08)}}
 .card h2{letter-spacing:-0.015em !important}
 a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
-/* 대시보드: 작게 */
+/* 조회수 · 대시보드 */
 .hits{display:flex;justify-content:center;gap:10px;margin:0 0 12px;font-size:12px;color:#3F5248}
 .hits[hidden]{display:none}
 .hits b{color:#14201B;font-variant-numeric:tabular-nums}
-.dash{box-sizing:border-box;width:100%;max-width:560px;margin:0 auto 40px;background:#FFFFFF;border:1px solid #D5DED8;border-radius:12px;padding:12px 14px;font-size:11px;line-height:1.4}
+.dash{--ink:#14201B;--sub:#3F5248;--fill:#1F6B4F;--ghost:#C9D8CF;--line:#D5DED8;--out:cubic-bezier(.23,1,.32,1);
+box-sizing:border-box;width:100%;max-width:620px;margin:0 auto 40px;background:#FFFFFF;border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;font-size:11px;line-height:1.45;color:var(--ink);font-variant-numeric:tabular-nums}
 .dash[hidden],.dash [hidden]{display:none}
-.dash-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.dash button{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.dash :focus-visible{outline:2px solid var(--fill);outline-offset:2px;border-radius:4px}
+.dash ::selection{background:#D8EBDF}
+.dash-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .dash h2{margin:0;font-size:13px;font-weight:700}
-.dash h3{margin:0 0 4px;font-size:11px;font-weight:700}
-.dash-sub{font-size:11px;color:#3F5248}
-.dash-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 10px}
-.dash-tile b{display:block;font-size:14px;font-weight:700;letter-spacing:-.01em}
-.dash-meter{height:4px;margin:3px 0;border-radius:2px;background:#D5DED8;overflow:hidden}
-.dash-meter i{display:block;height:100%;border-radius:2px;background:#1F6B4F}
-.dash-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.dash-days{display:flex;align-items:flex-end;gap:2px;height:44px;border-bottom:1px solid #A9BBB0}
-.dash-day{flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;border:0;padding:0;background:none;cursor:default}
-.dash-day i{display:block;width:100%;border-radius:2px 2px 0 0;background:#1F6B4F}
-.dash-day:hover,.dash-day:focus-visible{background:#F1F4F1}
-.dash-axis{display:flex;justify-content:space-between;color:#3F5248}
-.dash-read{color:#26362E}
-.dash-row{display:grid;grid-template-columns:minmax(0,8em) 1fr auto;align-items:center;gap:6px;min-height:16px}
-.dash-row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dash-row i{display:block;height:6px;min-width:2px;border-radius:0 2px 2px 0;background:#1F6B4F}
-.dash-row span:last-child{font-variant-numeric:tabular-nums}
-.dash-big{font-size:14px;font-weight:700}
-.dash-claude{margin-top:10px;padding-top:8px;border-top:1px solid #D5DED8}
-@media (max-width:640px){.dash-tiles{grid-template-columns:1fr 1fr;gap:8px 12px}}
-@media (max-width:420px){.dash-cols{gap:12px}.dash-row{grid-template-columns:minmax(0,7em) 1fr auto}}
+.dash-sub{color:var(--sub)}
+.dash-unit{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:2px;border-radius:7px;background:#E8EEEA}
+.dash-unit::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:5px;background:#FFFFFF;box-shadow:0 1px 2px rgba(20,32,27,.14);transition:transform 180ms var(--out)}
+.dash-unit[data-u="usd"]::before{transform:translateX(100%)}
+.dash-unit button{position:relative;min-width:44px;height:24px;color:var(--sub);transition:color 150ms ease}
+.dash-unit button[aria-pressed="true"]{color:var(--ink);font-weight:700}
+.dash-quota{margin:10px 0 12px}
+.dash-quota p{display:flex;justify-content:space-between;gap:8px;margin:0 0 5px}
+.dash-meter{position:relative;height:6px;border-radius:3px;background:#E1E9E4}
+.dash-meter i{display:block;height:100%;border-radius:3px;background:var(--fill)}
+.dash-meter u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink);box-shadow:0 0 0 1.5px #FFFFFF}
+.dash-main{padding-top:8px;border-top:1px solid var(--line)}
+@media (min-width:641px){.dash-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}.dash-main .dash-repos{margin-top:0}.dash .dash-days{height:98px}}
+.dash-read{display:flex;align-items:baseline;gap:6px;min-height:24px;white-space:nowrap}
+.dash-read span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dash-read b{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.dash-read button{margin-left:auto;height:24px;padding:0 8px;border-radius:6px;color:var(--fill);font-weight:700;transition:transform 140ms var(--out),opacity 150ms ease}
+.dash-read button:active{transform:scale(.97)}
+.dash-read button[data-off]{opacity:0;visibility:hidden}
+.dash-days{display:flex;height:64px;margin-top:4px;touch-action:pan-y;cursor:crosshair;border-bottom:1px solid #A9BBB0}
+.dash-day{position:relative;flex:1 1 0;min-width:0;height:100%;overflow:hidden}
+.dash-day i,.dash-day b{position:absolute;left:1px;right:1px;top:0;height:100%;border-radius:2px 2px 0 0;transform:translateY(100%);transition:transform 220ms var(--out),opacity 120ms ease}
+.dash-day i{background:var(--ghost)}
+.dash-day b{background:var(--fill)}
+.dash-days[data-day] .dash-day:not([data-on]) b{opacity:.32}
+.dash-days[data-day] .dash-day:not([data-on]) i{opacity:.5}
+.dash-axis{position:relative;height:16px;color:var(--sub)}
+.dash-axis span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.dash-repos{margin:4px -6px 0}
+.dash-repos button{display:grid;grid-template-columns:minmax(0,8.4em) 1fr minmax(4.4em,auto);align-items:center;gap:8px;width:100%;min-height:24px;padding:0 6px;border-radius:6px;text-align:left;transition:background-color 120ms ease,opacity 150ms ease}
+.dash-repos button:active{background:#E8EEEA}
+.dash-repos button[aria-pressed="true"]{background:#E6F1EB;font-weight:700}
+.dash-repos[data-pick] button:not([aria-pressed="true"]){opacity:.62}
+.dash-repos span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash-repos em{display:block;height:6px;border-radius:3px;overflow:hidden}
+.dash-repos em i{display:block;height:100%;border-radius:3px;background:var(--fill);transform:translateX(-100%);transition:transform 220ms var(--out)}
+.dash-repos span:last-child{text-align:right}
+.dash-pay{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:4px 12px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.dash-pay dt{color:var(--sub)}
+.dash-pay dd{margin:0;font-weight:700}
+.dash-pay small{display:block;font-size:inherit;font-weight:400;color:var(--sub)}
+@media (hover:hover) and (pointer:fine){.dash-repos button:hover{background:#F1F4F1}.dash-repos button[aria-pressed="true"]:hover{background:#DCEBE2}.dash-read button:hover{background:#E6F1EB}}
+@media (pointer:coarse){.dash-repos button{min-height:30px}.dash-unit button,.dash-read button{height:32px}.dash-days{height:76px}}
+@media (max-width:480px){.dash{padding:14px 12px 12px}.dash-pay{grid-template-columns:1fr 1fr;justify-content:stretch}}
+@media (prefers-reduced-motion:reduce){.dash *,.dash ::before{transition-duration:0s !important}}
 @media (prefers-reduced-motion:reduce){
 .btns a,.install-btn,.card{transition:none !important}
 .btns a:active,.install-btn:active{transform:none !important}
@@ -550,13 +578,16 @@ a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
 
 <!-- 대시보드: data/dashboard.json (scripts/dashboard.py가 하루 1회 갱신) -->
 <section class="dash" id="dash" aria-labelledby="dashTitle" hidden>
-<div class="dash-head"><h2 id="dashTitle">Dashboard</h2><span class="dash-sub" id="dashDate"></span></div>
-<div class="dash-tiles" id="dashTiles"></div>
-<div class="dash-cols">
-<div><h3>날짜별 자동 실행</h3><div class="dash-days" id="dashDays"></div><div class="dash-axis" id="dashAxis"></div><div class="dash-read" id="dashRead" aria-live="polite"></div></div>
-<div><h3>많이 쓴 레포</h3><div id="dashRepos"></div></div>
+<div class="dash-head"><h2 id="dashTitle">Dashboard</h2>
+<div class="dash-unit" id="dashUnit" role="group" aria-label="단위"><button type="button" data-u="min" aria-pressed="true">분</button><button type="button" data-u="usd" aria-pressed="false">달러</button></div></div>
+<div class="dash-quota" id="dashQuota"></div>
+<div class="dash-main"><div>
+<div class="dash-read"><b id="dashValue"></b><span class="dash-sub" id="dashLabel"></span><button type="button" id="dashReset" data-off>전체 보기</button></div>
+<div class="dash-days" id="dashDays" role="slider" tabindex="0" aria-label="날짜별 자동 실행 사용량" aria-valuemin="0"></div>
+<div class="dash-axis" id="dashAxis" aria-hidden="true"></div>
 </div>
-<div class="dash-claude"><h3>Claude API 남은 크레딧</h3><div class="dash-cols" id="dashClaude"></div></div>
+<div class="dash-repos" id="dashRepos" role="group" aria-label="레포별 사용량"></div></div>
+<dl class="dash-pay" id="dashPay"></dl>
 </section>
 
 </div>
@@ -791,59 +822,107 @@ a:focus-visible{outline:3px solid #1F6B4F;outline-offset:2px;border-radius:8px}
 })();
 </script>
 <script>
-// 대시보드: 자료를 못 받으면 상자를 숨긴 채 둔다
+// 대시보드. 날짜를 훑으면 레포 목록이, 레포를 누르면 날짜 막대가 따라 바뀐다. 자료를 못 받으면 숨긴 채 둔다.
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-  var n = function (v) { return Math.round(v).toLocaleString('ko-KR'); };
-  var sum = function (o) { return Object.keys(o).reduce(function (a, k) { return a + o[k]; }, 0); };
-  var md = function (d) { return +d.slice(5, 7) + '월 ' + +d.slice(8, 10) + '일'; };
-  function rows(box, data, fmt) {
-    var ks = Object.keys(data), max = Math.max.apply(null, ks.map(function (k) { return data[k]; }).concat(0.0001));
-    ks.forEach(function (k) {
-      var r = el('div', 'dash-row'), t = el('span'), i = el('i');
-      i.style.width = data[k] / max * 100 + '%'; t.appendChild(i);
-      var name = el('span', '', k); name.title = k;
-      r.append(name, t, el('span', '', fmt(data[k]))); box.appendChild(r);
+  var el = function (tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+  var set = function (e, k, on) { if (on) e.setAttribute(k, ''); else e.removeAttribute(k); };
+
+  var usd2 = function (v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  function start(d) {
+    var g = d.github, names = g.repos.concat(g.others > 0 ? ['그 외 ' + g.others + '개'] : []);
+    var ym = g.month.split('-'), mon = +ym[1], len = new Date(+ym[0], mon, 0).getDate();
+    var cells = [], last = -1;                       // cells[날짜][레포] = 달러
+    for (var i = 0; i < len; i++) {
+      var row = g.by_day[g.month + '-' + String(i + 1).padStart(2, '0')];
+      cells.push(names.map(function (_, r) { return row && row[r] || 0; }));
+      if (row) last = i;
+    }
+    var today = g.updated.slice(0, 7) === g.month ? +g.updated.slice(8, 10) : len;
+    last = Math.max(last, Math.min(today, len) - 1);
+    var add = function (a, b) { return a + b; };
+    var dayAll = cells.map(function (c) { return c.reduce(add, 0); });
+    var repoAll = names.map(function (_, r) { return cells.reduce(function (a, c) { return a + c[r]; }, 0); });
+    var total = dayAll.reduce(add, 0), peak = Math.max.apply(null, dayAll) || 1;
+
+    var unit = 'min', pick = -1, pinned = -1, over = -1;   // 고른 레포 · 고정한 날짜 · 훑는 중인 날짜
+    var fmt = function (usd) {
+      return unit === 'usd' ? usd2(usd) : Math.round(usd / g.rate).toLocaleString('ko-KR') + '분';
+    };
+
+    // 막대와 레포 줄은 한 번만 만들고, 이후에는 값만 바꾼다
+    var bars = cells.map(function () { var c = el('div', null, 'dash-day'), all = el('i'), on = el('b'); c.append(all, on); $('dashDays').appendChild(c); return { c: c, all: all, on: on }; });
+    [1, 10, 20, len].forEach(function (n) { var t = el('span', n === 1 ? mon + '월 1일' : n + '일'); t.style.left = (n - .5) / len * 100 + '%'; if (n === 1) { t.style.left = 0; t.style.transform = 'none'; } if (n === len) { t.style.left = 'auto'; t.style.right = 0; t.style.transform = 'none'; } $('dashAxis').appendChild(t); });
+    var rows = names.map(function (n, r) {
+      var b = el('button'), track = el('em'), fill = el('i'), name = el('span', n), val = el('span');
+      b.type = 'button'; name.title = n; track.appendChild(fill); b.append(name, track, val);
+      b.addEventListener('click', function () { pick = pick === r ? -1 : r; draw(); });
+      $('dashRepos').appendChild(b); return { b: b, fill: fill, val: val };
     });
-  }
-  function tile(label, value, note, pct) {
-    var t = el('div', 'dash-tile'); t.append(el('span', 'dash-sub', label), el('b', '', value));
-    if (pct != null) { var m = el('div', 'dash-meter'), i = el('i'); i.style.width = Math.min(100, pct) + '%'; m.appendChild(i); t.appendChild(m); }
-    t.appendChild(el('span', 'dash-sub', note)); $('dashTiles').appendChild(t);
-  }
-  fetch('data/dashboard.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
-    var g = d.github, min = function (usd) { return usd / g.rate; };
-    var used = min(sum(g.private_by_day)), cap = min(g.included), pct = used / cap * 100, mon = +g.month.slice(5) + '월';
-    $('dashDate').textContent = 'GitHub 자동 실행 · ' + md(g.updated) + ' 기준';
-    tile(mon + ' 무료 한도 사용', n(used) + '분', (pct >= 80 ? '⚠️ ' : '') + n(cap) + '분 중 ' + n(pct) + '%', pct);
-    tile(mon + ' 추가 과금', '$' + g.billed.toFixed(2), g.billed > 0 ? '⚠️ 한도를 넘었어요' : '✓ 과금 없음');
-    tile('유료 가입', d.plan.name, '연 $' + d.plan.usd_year + '');
-    tile('전체 실행 시간', n(min(sum(g.days)) / 60) + '시간', '공개 레포 포함');
-    var ks = Object.keys(g.days), max = Math.max.apply(null, ks.map(function (k) { return g.days[k]; })), read = $('dashRead');
-    var show = function (k) { read.textContent = md(k) + ' · ' + n(min(g.days[k])) + '분'; };
-    ks.forEach(function (k) {
-      var b = el('button', 'dash-day'), i = el('i'); b.type = 'button';
-      b.setAttribute('aria-label', md(k) + ' ' + n(min(g.days[k])) + '분');
-      i.style.height = Math.max(1, g.days[k] / max * 100) + '%'; b.appendChild(i);
-      ['mouseenter', 'focus', 'click'].forEach(function (ev) { b.addEventListener(ev, function () { show(k); }); });
-      $('dashDays').appendChild(b);
+
+    function quota() {
+      var used = Object.keys(g.private_by_day).reduce(function (a, k) { return a + g.private_by_day[k]; }, 0);
+      var pct = used / g.included * 100, box = $('dashQuota'), p = el('p'), m = el('div', null, 'dash-meter'), f = el('i'), t = el('u');
+      var a = el('span'), pace = today / len * 100; a.append(mon + '월 비공개 레포 한도 ', el('strong', fmt(used)), ' / ' + fmt(g.included));
+      p.append(a, el('span', (pct >= 80 ? '⚠ ' : '') + Math.round(pct) + '% 사용, 한 달의 ' + Math.round(pace) + '% 지남', 'dash-sub'));
+      f.style.width = Math.min(100, pct) + '%'; t.style.left = pace + '%'; t.title = '오늘까지 지난 날짜(' + Math.round(pace) + '%)';
+      m.setAttribute('role', 'img'); m.setAttribute('aria-label', '무료 한도의 ' + Math.round(pct) + '%를 썼고, 이번 달은 ' + Math.round(pace) + '% 지났습니다'); m.append(f, t);
+      box.replaceChildren(p, m);
+    }
+
+    function draw() {
+      var day = over >= 0 ? over : pinned, days = $('dashDays');
+      bars.forEach(function (b, i) {
+        b.all.style.transform = 'translateY(' + (100 - (pick < 0 ? 0 : dayAll[i] / peak * 100)) + '%)';
+        b.on.style.transform = 'translateY(' + (100 - (pick < 0 ? dayAll[i] : cells[i][pick]) / peak * 100) + '%)';
+        set(b.c, 'data-on', i === day);
+      });
+      set(days, 'data-day', day >= 0);
+      var src = day >= 0 ? cells[day] : repoAll, top = Math.max.apply(null, src) || 1;
+      rows.forEach(function (r, i) {
+        r.fill.style.transform = 'translateX(' + (src[i] / top * 100 - 100) + '%)';
+        r.val.textContent = fmt(src[i]); r.b.setAttribute('aria-pressed', i === pick);
+      });
+      set($('dashRepos'), 'data-pick', pick >= 0);
+      var usd = pick >= 0 ? src[pick] : day >= 0 ? dayAll[day] : total;
+      var who = pick >= 0 ? names[pick] : '전체 레포', when = day >= 0 ? mon + '월 ' + (day + 1) + '일' : last < 1 ? mon + '월 1일' : mon + '월 1~' + (last + 1) + '일';
+      $('dashValue').textContent = fmt(usd); $('dashLabel').textContent = total ? when + ', ' + who : mon + '월 기록이 아직 없어요';
+      set($('dashReset'), 'data-off', pick < 0 && pinned < 0);
+      days.setAttribute('aria-valuemax', last); days.setAttribute('aria-valuenow', day < 0 ? last : day);
+      days.setAttribute('aria-valuetext', when + ', ' + who + ' ' + fmt(usd));
+    }
+
+    // 훑기: 마우스는 올리기만 해도, 손가락은 끌면 따라온다. 누르면 그 날짜에 고정된다
+    var days = $('dashDays'), from = -1;
+    var at = function (e) { var r = days.getBoundingClientRect(); var n = Math.max(0, Math.floor((e.clientX - r.left) / r.width * len)); return n <= last ? n : e.pointerType === 'mouse' ? -1 : last; };
+    days.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' && from < 0) return; var n = at(e); if (n !== over) { over = n; draw(); } });
+    days.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { over = -1; draw(); } });
+    days.addEventListener('pointerdown', function (e) { if (e.button) return; from = pinned; over = at(e); if (over < 0) return; if (e.pointerType !== 'mouse') days.setPointerCapture(e.pointerId); draw(); });
+    days.addEventListener('pointerup', function (e) { if (over < 0) return; pinned = over === from ? -1 : over; from = -1; if (e.pointerType !== 'mouse' || pinned < 0) over = -1; draw(); });
+    days.addEventListener('pointercancel', function () { from = -1; over = -1; draw(); });
+    days.addEventListener('keydown', function (e) {
+      var now = pinned < 0 ? last : pinned, to = { ArrowLeft: pinned < 0 ? last : now - 1, ArrowDown: now - 1, ArrowRight: now + 1, ArrowUp: now + 1, PageDown: now - 7, PageUp: now + 7, Home: 0, End: last }[e.key];
+      if (to == null) return;
+      e.preventDefault(); over = -1; pinned = Math.max(0, Math.min(last, to)); draw();
     });
-    if (ks.length) { $('dashAxis').append(el('span', '', md(ks[0])), el('span', '', md(ks[ks.length - 1])));
-      var top = ks.reduce(function (a, k) { return g.days[k] > g.days[a] ? k : a; }); read.textContent = '가장 많은 날: ' + md(top) + ' · ' + n(min(g.days[top])) + '분'; }
-    rows($('dashRepos'), g.repos, function (v) { return n(min(v)) + '분'; });
+    var reset = function () { pick = pinned = over = -1; draw(); };
+    $('dash').addEventListener('keydown', function (e) { if (e.key === 'Escape') reset(); });
+    $('dashReset').addEventListener('click', function () { reset(); days.focus({ preventScroll: true }); });
+    $('dashUnit').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return; unit = b.dataset.u; this.dataset.u = unit;
+      this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); quota(); draw();
+    });
+
+    var pay = function (k, v, note) { var w = el('div'), dd = el('dd', v); if (note) dd.appendChild(el('small', note)); w.append(el('dt', k), dd); $('dashPay').appendChild(w); };
+    pay('추가 과금', usd2(g.billed), g.billed > 0 ? '⚠ 한도 초과' : '한도 안에서 사용 중');
+    pay(d.plan.name, '연 $' + d.plan.usd_year, '월 $' + d.plan.usd_year / 12);
     Object.keys(d.claude).forEach(function (who) {
-      var c = d.claude[who], b = el('div');
-      b.appendChild(el('div', 'dash-sub', who));
-      if (!c) b.appendChild(el('div', 'dash-read', '확인 전'));
-      else {
-        b.appendChild(el('div', 'dash-big', '$' + c.balance.toFixed(2)));
-        b.appendChild(el('div', 'dash-sub', (c.balance < 5 ? '⚠️ 얼마 안 남았어요 · ' : '') + md(c.updated) + ' 기준'));
-      }
-      $('dashClaude').appendChild(b);
+      var c = d.claude[who];
+      pay('Claude ' + who, c ? usd2(c.balance) + ' 남음' : '확인 전', c ? (c.balance < 5 ? '⚠ ' : '') + +c.updated.slice(5, 7) + '월 ' + +c.updated.slice(8, 10) + '일 기준' : '');
     });
-    $('dash').hidden = false;
-  }).catch(function () {});
+    quota(); draw(); $('dash').hidden = false;
+  }
+  fetch('data/dashboard.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(start).catch(function () {});
 })();
 </script>
 <script>
