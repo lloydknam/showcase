@@ -1,29 +1,38 @@
 {
  "github": {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "month": "2027-01",
   "rate": 0.006,
   "included": 18.0,
   "billed": 0.0,
   "private_by_day": {
-   "2027-01-01": 0.084
+   "2027-01-01": 0.531,
+   "2027-01-02": 0.042
   },
   "repos": [
    "econ-dashboard",
    "eodigallae",
+   "AssemblyData",
    "korea-gdpnow",
-   "life-stats",
-   "AssemblyData"
+   "AIBudget"
   ],
-  "others": 8,
+  "others": 10,
   "by_day": {
    "2027-01-01": [
-    0.228,
-    0.108,
-    0.036,
-    0.024,
-    0.012,
-    0.013
+    0.42,
+    0.198,
+    0.18,
+    0.168,
+    0.056,
+    0.222
+   ],
+   "2027-01-02": [
+    0,
+    0.054,
+    0.0,
+    0.0,
+    0.0,
+    0.042
    ]
   }
  },
